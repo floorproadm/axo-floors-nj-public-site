@@ -131,7 +131,7 @@ export default function Refinishing() {
 
         {/* 03 BEFORE & AFTER */}
         <section className="bg-secondary py-16 md:py-24">
-          <div className="mx-auto max-w-4xl px-5 md:px-10">
+          <div className="mx-auto max-w-4xl px-5 md:max-w-7xl md:px-10">
             <Eyebrow>Real Work. Real Results.</Eyebrow>
             <h2 className="mt-5 font-heading text-3xl font-bold md:text-4xl">See the Difference.</h2>
             <p className="mt-6 leading-relaxed text-muted-foreground">A professional refinish can change the look and feel of an entire room.</p>
