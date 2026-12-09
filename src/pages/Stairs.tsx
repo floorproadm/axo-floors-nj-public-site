@@ -108,7 +108,7 @@ export default function Stairs() {
       </div></section>
 
       <section className="bg-navy-dark py-14 text-center text-primary-foreground md:py-20"><div className="mx-auto max-w-3xl px-5 md:px-10">
-        <Eyebrow light>LET'S GET STARTED</Eyebrow><h2 className="mt-5 font-heading text-3xl font-bold leading-tight md:text-5xl">Let's Give Your Staircase <span className="text-gold">a New Look.</span></h2>
+        <p className="font-heading text-xs font-semibold uppercase leading-relaxed text-gold">LET'S GET STARTED</p><h2 className="mt-5 font-heading text-3xl font-bold leading-tight md:text-5xl">Let's Give Your Staircase <span className="text-gold">a New Look.</span></h2>
         <p className="mt-6 leading-relaxed text-primary-foreground/80">Whether you want to restore existing stairs or upgrade their design, we're here to help. Tell us what you have in mind. We'll help you plan the next step.</p>
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row"><EstimateButton /><Button asChild variant="outline" className={secondary}><a href="tel:+17323518653"><Phone aria-hidden="true" className="h-4 w-4" />Call (732) 351-8653</a></Button></div>
         <p className="mt-7 font-heading text-sm font-semibold text-primary-foreground/90">Beautiful floors deserve a staircase to match.</p>
