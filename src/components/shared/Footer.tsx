@@ -4,7 +4,7 @@ import axoLogo from "@/assets/axo-logo-official.png";
 const Footer = () => {
   const navigationLinks = [{
     name: "Services",
-    href: "#"
+    href: "/#services"
   }, {
     name: "Contact",
     href: "/contact"
