@@ -103,7 +103,7 @@ export default function Stairs() {
       </div></section>
 
       <section className="bg-secondary py-14 md:py-20"><div className="mx-auto max-w-3xl px-5 md:px-10">
-        <div className="text-left md:text-center"><Eyebrow>BEFORE WE BEGIN</Eyebrow><h2 className={heading}>Good Questions. Clear Answers.</h2></div>
+        <div className="text-left md:text-center"><p className="font-heading text-xs font-semibold uppercase leading-relaxed text-muted-foreground"><span aria-hidden="true" className="mr-3 inline-block h-px w-7 bg-gold align-middle" />BEFORE WE BEGIN<span aria-hidden="true" className="ml-3 inline-block h-px w-7 bg-gold align-middle" /></p><h2 className={heading}>Good Questions. Clear Answers.</h2></div>
         <Accordion type="single" collapsible className="mt-8 border-t border-border">{faqs.map(([question, answer], i) => <AccordionItem key={question} value={`stairs-${i}`}><AccordionTrigger className="gap-4 text-left font-heading text-base font-semibold">{question}</AccordionTrigger><AccordionContent className="leading-relaxed text-muted-foreground">{answer}</AccordionContent></AccordionItem>)}</Accordion>
       </div></section>
 
