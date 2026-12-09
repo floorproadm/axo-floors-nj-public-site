@@ -19,6 +19,7 @@ import photo9 from "@/assets/refinish-project-9.png.asset.json";
 import photo11 from "@/assets/refinish-project-11.png.asset.json";
 import photo12 from "@/assets/refinish-project-12.png.asset.json";
 import photo13 from "@/assets/refinish-project-13.png.asset.json";
+import photo14 from "@/assets/refinish-project-14.png.asset.json";
 
 const Eyebrow = ({ children, light }: { children: React.ReactNode; light?: boolean }) => (
   <p className={`font-heading text-xs font-semibold uppercase tracking-[0.22em] ${light ? "text-gold" : "text-gold-warm"}`}>
@@ -42,6 +43,7 @@ const projectPhotos = [
   { src: photo11.url, alt: "Before and after of worn hardwood flooring in a room with baseboard heating" },
   { src: photo12.url, alt: "Before and after of hardwood flooring beside white doors and a kitchen island" },
   { src: photo13.url, alt: "Before and after of hardwood flooring in a living room with a fireplace" },
+  { src: photo14.url, alt: "Before and after of hardwood flooring in an empty room with light green walls and windows" },
 ];
 
 
