@@ -244,7 +244,7 @@ export default function Refinishing() {
         {/* 09 FINAL CTA */}
         <section className="bg-navy-dark py-16 text-center text-primary-foreground md:py-24">
           <div className="mx-auto max-w-2xl px-5">
-            <Eyebrow light>Let's Get Started</Eyebrow>
+            <p className="font-heading text-xs font-semibold uppercase tracking-[0.22em] text-gold">Let's Get Started</p>
             <h2 className="mt-5 font-heading text-3xl font-bold md:text-5xl">Your Floors Deserve a <span className="text-gold">Second Look.</span></h2>
             <div className="mt-6 space-y-2 leading-relaxed text-primary-foreground/80">
               <p>{"\n"}</p>
