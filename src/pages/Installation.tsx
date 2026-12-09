@@ -120,7 +120,7 @@ export default function Installation() {
 
       <section aria-labelledby="types-heading" className="pb-16 pt-10 md:pb-24 md:pt-12">
         <div className={container}>
-          <div className="text-left md:text-center"><Eyebrow>MATERIAL TYPES</Eyebrow><h2 id="types-heading" className={heading}>Pick the Right Fit.</h2><p className="mt-4 leading-relaxed text-muted-foreground">Choose the material that matches your space, style, and needs.</p></div>
+          <div><Eyebrow>MATERIAL TYPES</Eyebrow><h2 id="types-heading" className={heading}>Pick the Right Fit.</h2><p className="mt-4 leading-relaxed text-muted-foreground">Choose the material that matches your space, style, and needs.</p></div>
         </div>
         <div className="mx-auto mt-8 max-w-7xl px-5 md:px-10 lg:px-4">
           <div className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-4 sm:gap-6 lg:grid lg:grid-cols-5 lg:gap-3 xl:gap-4" tabIndex={0} aria-label="Flooring materials">
