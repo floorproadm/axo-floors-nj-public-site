@@ -227,7 +227,7 @@ export default function Refinishing() {
         <section className="bg-secondary py-16 md:py-24">
           <div className="mx-auto max-w-3xl px-5 md:px-10">
             <div className="text-center">
-              <Eyebrow>Good Questions. Clear Answers.</Eyebrow>
+              <p className="font-heading text-xs font-semibold uppercase tracking-[0.22em] text-gold-warm"><span aria-hidden className="mr-3 inline-block h-px w-8 align-middle bg-gold" />Good Questions. Clear Answers.<span aria-hidden className="ml-3 inline-block h-px w-8 align-middle bg-gold" /></p>
               <h2 className="mt-5 font-heading text-3xl font-bold md:text-4xl">What Homeowners Want to Know.</h2>
             </div>
             <Accordion type="single" collapsible className="mt-10 rounded-lg bg-card px-5 shadow-sm md:px-8">
