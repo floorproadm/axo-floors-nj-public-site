@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Menu, Phone, ChevronDown, Facebook, Instagram, X } from "lucide-react";
+import { Menu, Phone, MessageSquare, ChevronDown, Facebook, Instagram, X } from "lucide-react";
 import axoLogo from "@/assets/axo-logo-official.png";
 import { AppSidebar } from "./AppSidebar";
 import { useState } from "react";
@@ -28,7 +28,7 @@ const Header = () => {
       <div className="bg-gold text-black py-3 px-4">
         <div className="container mx-auto flex justify-between items-center">
           <a href={AXO_SMS_HREF} className="flex items-center gap-2 hover:opacity-80 transition-smooth font-semibold">
-            <Phone className="h-4 w-4" />
+            <MessageSquare className="h-4 w-4" />
             (732) 351-8653
           </a>
           <div className="flex items-center gap-2">

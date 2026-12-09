@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Router } from "react-router-dom";
 import Refinishing from "@/pages/Refinishing";
+import { StickyEstimateBar } from "@/components/shared/MobileStickyCTA";
 
 const URL = "https://axofloorsnj.com/refinishing";
 // The page itself renders no SEOHead; this head() is the only source of metadata.
@@ -67,6 +68,7 @@ function RefinishingRoute() {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     <Router location="/refinishing" navigator={navigator as any}>
       <Refinishing />
+      <StickyEstimateBar pathname="/refinishing" fullPageNavigation />
     </Router>
   );
 }

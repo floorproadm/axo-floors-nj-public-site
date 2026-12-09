@@ -1,4 +1,4 @@
-import { Phone, Facebook, Instagram, Menu, ChevronDown, X } from "lucide-react";
+import { Phone, MessageSquare, Facebook, Instagram, Menu, ChevronDown, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SafeLink from "./SafeLink";
 import axoLogo from "@/assets/axo-logo-official.png";
@@ -37,7 +37,7 @@ const HeaderSSR = () => {
             href={AXO_SMS_HREF}
             className="flex items-center gap-2 hover:opacity-80 transition-smooth font-semibold"
           >
-            <Phone className="h-4 w-4" />
+            <MessageSquare className="h-4 w-4" />
             {AXO_PHONE_DISPLAY}
           </a>
           <div className="flex items-center gap-2">

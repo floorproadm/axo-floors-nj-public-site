@@ -75,10 +75,10 @@ const Footer = () => {
 
           {/* Social Media Icons */}
           <div className="flex justify-center gap-4 mt-8 pt-6 border-t border-white/10">
-            <a href="#" className="w-10 h-10 bg-gold text-black flex items-center justify-center rounded-sm hover:bg-gold/80 transition-smooth">
+            <a href="https://www.facebook.com/profile.php?id=61562322947267&sk=about" target="_blank" rel="noopener noreferrer" aria-label="AXO Floors on Facebook" className="w-10 h-10 bg-gold text-black flex items-center justify-center rounded-sm hover:bg-gold/80 transition-smooth">
               <Facebook className="w-5 h-5" />
             </a>
-            <a href="#" className="w-10 h-10 bg-gold text-black flex items-center justify-center rounded-sm hover:bg-gold/80 transition-smooth">
+            <a href="https://instagram.com/axofloors" target="_blank" rel="noopener noreferrer" aria-label="AXO Floors on Instagram" className="w-10 h-10 bg-gold text-black flex items-center justify-center rounded-sm hover:bg-gold/80 transition-smooth">
               <Instagram className="w-5 h-5" />
             </a>
             <a href="tel:(732) 351-8653" className="w-10 h-10 bg-gold text-black flex items-center justify-center rounded-sm hover:bg-gold/80 transition-smooth">

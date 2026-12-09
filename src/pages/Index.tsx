@@ -103,8 +103,8 @@ const Index = () => {
   }];
   const differentials = [{
     icon: Wind,
-    title: "Dustless Process",
-    description: "No mess, no cleanup nightmare."
+    title: "Dust-Controlled Sanding",
+    description: "Professional dust collection to minimize mess. No sanding process is completely dust-free."
   }, {
     icon: Zap,
     title: "Fast Turnaround",

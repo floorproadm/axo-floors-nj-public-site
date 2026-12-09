@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { BlogShell } from "@/components/blog/BlogChrome";
 import { PUBLIC_SITE_URL } from "@/lib/constants";
 import { CATALOG, type Product } from "@/lib/finishesCatalog";
+import { StickyEstimateBar } from "@/components/shared/MobileStickyCTA";
 
 const TITLE = "Hardwood Floor Finishes, Sealers & Additives | AXO Floors NJ";
 const DESC = "Compare the professional LOBA and Bona water-based finishes, sealers and additives AXO Floors applies on hardwood floors in New Jersey.";
@@ -69,7 +70,7 @@ function CategoryHeading({ num, title }: { num: string; title: string }) {
 }
 
 function FinishesPage() {
-  return <BlogShell>
+  return <><BlogShell>
     <section className="bg-navy text-white"><div className="container mx-auto px-4 py-10 md:py-14">
       <p className="mb-2 text-xs font-bold uppercase tracking-[0.28em] text-gold">Hardwood Finishing Guide</p>
       <h1 className="text-3xl font-bold md:text-5xl">Finishes, Sealers & Additives</h1>
@@ -92,5 +93,5 @@ function FinishesPage() {
         <a href="/get-started" className="mt-6 inline-flex items-center gap-2 rounded-md bg-gold px-6 py-3 font-bold text-navy">Get My Estimate <ArrowRight className="h-4 w-4" /></a>
       </div>
     </section>
-  </BlogShell>;
+  </BlogShell><StickyEstimateBar pathname="/finishes" fullPageNavigation /></>;
 }

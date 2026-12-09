@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Router, type To } from "react-router-dom";
 import Stairs from "@/pages/Stairs";
+import { StickyEstimateBar } from "@/components/shared/MobileStickyCTA";
 
 const title = "Stair Refinishing & Installation NJ | AXO Floors";
 const description = "Stair refinishing and installation in New Jersey. Hardwood treads, risers, handrails, newel posts, and baluster upgrades by AXO Floors.";
@@ -47,5 +48,5 @@ const navigator = {
 };
 
 function StairsRoute() {
-  return <Router location="/stairs" navigator={navigator}><Stairs /></Router>;
+  return <Router location="/stairs" navigator={navigator}><Stairs /><StickyEstimateBar pathname="/stairs" fullPageNavigation /></Router>;
 }

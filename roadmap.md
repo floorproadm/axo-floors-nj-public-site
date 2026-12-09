@@ -28,3 +28,8 @@
 - [x] Update /stairs with all eight approved sections, authentic staircase photos, isolated styling, SSR metadata and sitemap entry; 375px/1280px images, FAQs/keyboard, horizontal galleries and CTA navigation pass; 117 tests and automatic production build OK; not published.
 - [x] Promote the latest approved installation page intact to /installation; replace legacy copy and redirect both old URLs.
 - [x] Update only navigation destinations and verify SSR, metadata, sitemap, mobile/desktop parity, full tests and automatic production build; do not publish.
+
+# Approved public-site corrections
+- [x] Correct SMS icons, footer social links and official public contact email.
+- [x] Reuse the mobile estimate bar on the four isolated service pages without changing other bars.
+- [x] Correct the existing homepage dust differential data (not currently rendered); nine mobile pages, four desktop pages and estimate navigation verified, 13 tests passed; no leads or publication.
