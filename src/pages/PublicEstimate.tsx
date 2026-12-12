@@ -20,6 +20,7 @@ import { resolveBrandLogo, safeBrandPrimary } from '@/lib/brand';
 import { SignatureCanvas, type SignatureCanvasHandle } from '@/components/estimates/SignatureCanvas';
 import { cn } from '@/lib/utils';
 import { recalcTotals } from '@/hooks/useEstimates';
+import { estimateChangeContactHref } from '@/lib/estimate-change-contact';
 
 const fmt = (v: number) =>
   `$${Number(v || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -219,6 +220,7 @@ export default function PublicEstimate() {
   }
 
   const branding = data.branding || {};
+  const requestChangesHref = estimateChangeContactHref(branding, data.estimate_number);
   const isSigned = !!data.signed_at || data.status === 'accepted';
   const isDeclined = data.status === 'declined';
   const isExpired = data.valid_until && new Date(data.valid_until) < new Date(new Date().setHours(0, 0, 0, 0));
@@ -441,9 +443,15 @@ export default function PublicEstimate() {
               <FileText className="mr-2 h-4 w-4" /> View Agreement
             </Button>
             {!isSigned && !isDeclined && (
-              <Button variant="outline" disabled title="Awaiting FloorPRO change-request integration">
-                Request Changes
-              </Button>
+              requestChangesHref ? (
+                <Button asChild variant="outline">
+                  <a href={requestChangesHref}>Request Changes</a>
+                </Button>
+              ) : (
+                <Button variant="outline" disabled title="No company contact configured">
+                  Request Changes
+                </Button>
+              )
             )}
             <Button variant="outline" onClick={handleDownload} disabled={downloading}>
               {downloading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Download className="mr-2 h-4 w-4" />}

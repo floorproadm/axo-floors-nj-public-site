@@ -38,4 +38,4 @@
 - [x] Update only public estimate presentation and click-to-open signing, preserving RPC/security and other PDF consumers.
 - [x] Verify 393px/1280px, recalculated consent total, signature validation/clear/undo, single mocked signing call, expired/declined/signed/invalid states and PDF download; three calculation tests pass, no real signatures or publication.
 
-- [ ] Request Changes: FloorPRO snapshot confirms email/phone links only, no internal estimate-change submission; awaiting owner choice to copy that behavior or keep disabled until FloorPRO provides an internal contract.
+- [x] Request Changes copies FloorPRO's configured company email, then phone; missing contact stays disabled. Six tests and 393px/1280px checks pass, no real messages or publication.

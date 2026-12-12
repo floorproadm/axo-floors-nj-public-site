@@ -19,3 +19,4 @@
 
 - Scope the public estimate document variant through EstimatePrintable.publicLayout, sharing recalcTotals with legal consent and retaining the existing read/sign/IP handlers; do not alter other printable consumers or invent a change-request RPC. Why: public signing presentation must not change document security or unrelated PDFs.
 - PublicEstimate passes a lazily loaded html2canvas-pro renderer to exportElementToPdf; other consumers retain the default renderer. Why: public PDF capture must support current CSS colors without changing unrelated exports.
+- Resolve public-estimate Request Changes through estimate-change-contact using the estimate's company email first and configured phone second, never an invented RPC or unrelated contact. Why: match the owner-approved current FloorPRO behavior.
