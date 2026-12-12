@@ -134,7 +134,15 @@ function getTopLevelPdfSections(element: HTMLElement) {
     .sort((a, b) => a.top - b.top);
 }
 
-export async function exportElementToPdf(element: HTMLElement, filename: string) {
+type PdfCapture = (element: HTMLElement, options: {
+  scale: number;
+  useCORS: boolean;
+  backgroundColor: string;
+  logging: boolean;
+  windowWidth: number;
+}) => Promise<HTMLCanvasElement>;
+
+export async function exportElementToPdf(element: HTMLElement, filename: string, capture: PdfCapture = html2canvas) {
   await new Promise((r) => requestAnimationFrame(() => r(null)));
 
   const scale = 2;
@@ -170,7 +178,7 @@ export async function exportElementToPdf(element: HTMLElement, filename: string)
         pageYCss = proposedY;
       }
 
-      const canvas = await html2canvas(section.node, {
+      const canvas = await capture(section.node, {
         scale,
         useCORS: true,
         backgroundColor: '#ffffff',
@@ -193,7 +201,7 @@ export async function exportElementToPdf(element: HTMLElement, filename: string)
     return;
   }
 
-  const canvas = await html2canvas(element, {
+  const canvas = await capture(element, {
     scale,
     useCORS: true,
     backgroundColor: '#ffffff',

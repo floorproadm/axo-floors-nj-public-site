@@ -47,11 +47,12 @@ interface Props {
   branding: EstimatePrintableBranding;
   showPreviewBadge?: boolean;
   printMode?: boolean;
+  publicLayout?: boolean;
   signature?: EstimatePrintableSignature;
 }
 
 export const EstimatePrintable = forwardRef<HTMLDivElement, Props>(function EstimatePrintable(
-  { data, branding, showPreviewBadge, printMode, signature },
+  { data, branding, showPreviewBadge, printMode, publicLayout, signature },
   ref,
 ) {
   const {
@@ -77,7 +78,7 @@ export const EstimatePrintable = forwardRef<HTMLDivElement, Props>(function Esti
         )}
 
         <div
-          className="px-10 pt-10 pb-8 text-center"
+          className={publicLayout ? "px-5 pt-8 pb-7 text-center sm:px-10" : "px-10 pt-10 pb-8 text-center"}
           style={{ backgroundColor: brandSecondary, color: '#ffffff' }}
         >
           {logoUrl ? (
@@ -111,22 +112,22 @@ export const EstimatePrintable = forwardRef<HTMLDivElement, Props>(function Esti
           )}
         </div>
 
-        <div className="h-[3px] w-full" style={{ backgroundColor: brandPrimary }} />
+        <div className="h-[3px] w-full" style={{ backgroundColor: publicLayout ? brandAccent : brandPrimary }} />
 
-        <div className="px-10 pt-8">
+        <div className={publicLayout ? "px-5 pt-6 sm:px-10" : "px-10 pt-8"}>
           <h2
             className="text-lg font-semibold pb-2 mb-4 border-b-2"
             style={{ fontFamily: 'Montserrat, sans-serif', borderColor: brandPrimary }}
           >
             Prepared For
           </h2>
-          <div className="grid grid-cols-2 gap-4 text-sm">
+          <div className={publicLayout ? "grid grid-cols-2 gap-4 text-sm [&>div]:min-w-0 [&_p]:break-words" : "grid grid-cols-2 gap-4 text-sm"}>
             <div>
               <p className="text-xs text-muted-foreground">Client</p>
               <p className="font-semibold">{data.name || '—'}</p>
             </div>
             <div>
-              <p className="text-xs text-muted-foreground">Address</p>
+              <p className="text-xs text-muted-foreground">{publicLayout ? "Service address" : "Address"}</p>
               <p>{data.address || '—'}</p>
             </div>
             <div>
@@ -143,9 +144,9 @@ export const EstimatePrintable = forwardRef<HTMLDivElement, Props>(function Esti
           </div>
         </div>
 
-        <div className="px-10 pt-6">
+        <div className={publicLayout ? "px-5 pt-6 sm:px-10" : "px-10 pt-6"}>
           <div
-            className="rounded-lg px-4 py-3 text-center text-sm"
+            className={publicLayout ? "mx-auto w-fit rounded-full px-4 py-2 text-center text-sm" : "rounded-lg px-4 py-3 text-center text-sm"}
             style={{
               backgroundColor: `${brandPrimary}15`,
               color: brandPrimary,
@@ -156,12 +157,13 @@ export const EstimatePrintable = forwardRef<HTMLDivElement, Props>(function Esti
           </div>
         </div>
 
-        <div className="px-10 pt-6 pb-6 space-y-6">
+        <div className={publicLayout ? "px-5 pt-6 pb-6 space-y-6 sm:px-10" : "px-10 pt-6 pb-6 space-y-6"}>
           <div>
+            {publicLayout && <h2 className="mb-4 font-heading text-lg font-semibold">Project scope</h2>}
             <div className="grid grid-cols-12 text-[10.5px] uppercase tracking-widest text-muted-foreground pb-2 border-b border-border/60">
-              <div className="col-span-7">Description</div>
+              <div className={publicLayout ? "col-span-6 min-w-0 pr-2" : "col-span-7"}>Description</div>
               <div className="col-span-2 text-right">Qty</div>
-              <div className="col-span-3 text-right">Amount</div>
+              <div className={publicLayout ? "col-span-4 text-right" : "col-span-3 text-right"}>Amount</div>
             </div>
             {cleanItems.length === 0 ? (
               <p className="text-sm text-muted-foreground text-center py-6">No line items</p>
@@ -172,16 +174,16 @@ export const EstimatePrintable = forwardRef<HTMLDivElement, Props>(function Esti
                   data-pdf-row
                   className="grid grid-cols-12 py-3 border-b border-border/40 text-sm"
                 >
-                  <div className="col-span-7">
+                  <div className={publicLayout ? "col-span-6 min-w-0 pr-2" : "col-span-7"}>
                     <p className="font-medium">{it.description}</p>
-                    {it.unit_price ? (
+                    {publicLayout || it.unit_price ? (
                       <p className="text-xs text-muted-foreground">
-                        {fmtMoney(it.unit_price)} each
+                        {publicLayout ? `${it.quantity} × ${fmtMoney(it.unit_price)}` : `${fmtMoney(it.unit_price)} each`}
                       </p>
                     ) : null}
                   </div>
                   <div className="col-span-2 text-right tabular-nums">{it.quantity}</div>
-                  <div className="col-span-3 text-right font-semibold tabular-nums">
+                  <div className={publicLayout ? "col-span-4 text-right font-bold tabular-nums" : "col-span-3 text-right font-semibold tabular-nums"}>
                     {fmtMoney(it.amount)}
                   </div>
                 </div>
@@ -285,7 +287,7 @@ export const EstimatePrintable = forwardRef<HTMLDivElement, Props>(function Esti
             </div>
           )}
 
-          <div
+          {!publicLayout && <div
             data-pdf-row
             data-pdf-section
             className="rounded-xl px-6 py-6 text-center"
@@ -308,7 +310,7 @@ export const EstimatePrintable = forwardRef<HTMLDivElement, Props>(function Esti
                 {brandPhone}
               </p>
             )}
-          </div>
+          </div>}
         </div>
       </Card>
     </div>

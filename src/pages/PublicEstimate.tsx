@@ -19,6 +19,7 @@ import { EstimatePrintable } from '@/components/admin/estimates/EstimatePrintabl
 import { resolveBrandLogo, safeBrandPrimary } from '@/lib/brand';
 import { SignatureCanvas, type SignatureCanvasHandle } from '@/components/estimates/SignatureCanvas';
 import { cn } from '@/lib/utils';
+import { recalcTotals } from '@/hooks/useEstimates';
 
 const fmt = (v: number) =>
   `$${Number(v || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -55,6 +56,8 @@ export default function PublicEstimate() {
   const [signatureEmpty, setSignatureEmpty] = useState(true);
   const [signSubmitting, setSignSubmitting] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
+  const [signOpen, setSignOpen] = useState(false);
+  const [agreementOpen, setAgreementOpen] = useState(false);
   const sigRef = useRef<SignatureCanvasHandle>(null);
 
   const visibleRef = useRef<HTMLDivElement>(null);
@@ -123,7 +126,8 @@ export default function PublicEstimate() {
     if (!target || !data) return;
     setDownloading(true);
     try {
-      await exportElementToPdf(target, `${data.estimate_number}.pdf`);
+      const { default: capture } = await import("html2canvas-pro");
+      await exportElementToPdf(target, `${data.estimate_number}.pdf`, capture);
     } catch (e: any) {
       toast.error(e?.message ?? 'Failed to generate PDF');
     } finally {
@@ -262,70 +266,18 @@ export default function PublicEstimate() {
     </Badge>
   );
 
-  const currentStep = isSigned ? 3 : canOpenSign ? 2 : 1;
+  const totals = recalcTotals(
+    printableData.items.filter((item: any) => item.description.trim()),
+    printableData.discount,
+    printableData.tax,
+  );
+
 
   return (
-    <div className="min-h-screen bg-muted/20 pb-32">
-      <div className="sticky top-0 z-20 bg-background/95 backdrop-blur border-b border-border">
-        <div className="max-w-3xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
-          <div className="min-w-0">
-            <p className="text-[11px] uppercase tracking-wider text-muted-foreground leading-none">
-              Estimate
-            </p>
-            <p className="text-sm font-semibold tabular-nums truncate">
-              {data.estimate_number}
-              {data.lead_name && <span className="text-muted-foreground font-normal"> · {data.lead_name}</span>}
-            </p>
-          </div>
-          {statusBadge}
-        </div>
-
-        {canOpenSign && signatureRequired && (
-          <div className="bg-primary/5 border-t border-primary/20">
-            <div className="max-w-3xl mx-auto px-4 py-2 flex items-center justify-between gap-3">
-              <p className="text-xs sm:text-sm font-medium text-primary flex items-center gap-1.5">
-                <PenLine className="w-3.5 h-3.5" />
-                Ready to sign — valid until {format(new Date(data.valid_until), 'MMM dd, yyyy')}
-              </p>
-              <a
-                href="#sign-block"
-                className="text-xs font-semibold text-primary hover:underline whitespace-nowrap"
-              >
-                Sign now →
-              </a>
-            </div>
-          </div>
-        )}
-
-        {canOpenSign && signatureRequired && (
-          <div className="max-w-3xl mx-auto px-4 py-2 flex items-center gap-2 text-[11px] text-muted-foreground">
-            {['Review', 'Sign', 'Confirmed'].map((label, i) => {
-              const step = i + 1;
-              const active = step === currentStep;
-              const done = step < currentStep;
-              return (
-                <div key={label} className="flex items-center gap-2">
-                  <span
-                    className={cn(
-                      'w-5 h-5 rounded-full grid place-items-center text-[10px] font-bold',
-                      done && 'bg-emerald-500 text-white',
-                      active && 'bg-primary text-primary-foreground',
-                      !active && !done && 'bg-muted text-muted-foreground',
-                    )}
-                  >
-                    {done ? '✓' : step}
-                  </span>
-                  <span className={cn('font-medium', active && 'text-foreground')}>{label}</span>
-                  {step < 3 && <span className="mx-1 text-muted-foreground/40">·</span>}
-                </div>
-              );
-            })}
-          </div>
-        )}
-      </div>
-
+    <div className="min-h-screen bg-muted/20 pb-12">
       <div className="max-w-3xl mx-auto space-y-4 px-4 py-6">
-        <EstimatePrintable ref={visibleRef} data={printableData} branding={brandingProps} />
+        <EstimatePrintable ref={visibleRef} publicLayout data={printableData} branding={brandingProps} />
+        <div className="flex justify-center">{statusBadge}</div>
 
         {linkedMeasurements.length > 0 && (
           <div className="rounded-lg border bg-card p-4 space-y-3">
@@ -391,76 +343,123 @@ export default function PublicEstimate() {
           </div>
         )}
 
-        {canOpenSign && signatureRequired && (
-          <div id="sign-block" className="rounded-lg border bg-card p-5 space-y-4 scroll-mt-32">
-            <div>
-              <h3 className="text-base font-semibold flex items-center gap-2">
-                <PenLine className="w-4 h-4 text-primary" />
-                Approval &amp; Signature
-              </h3>
-              <p className="text-xs text-muted-foreground mt-0.5">
-                Sign below to accept the scope of work and pricing in this estimate.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="space-y-3">
+          {canOpenSign && signatureRequired && (
+            <Button
+              size="lg"
+              className="w-full font-semibold text-navy hover:brightness-95"
+              style={{ backgroundColor: brandingProps.brandAccent }}
+              aria-expanded={signOpen}
+              aria-controls="sign-block"
+              onClick={() => setSignOpen(true)}
+            >
+              <PenLine className="mr-2 h-4 w-4" /> Approve &amp; sign
+            </Button>
+          )}
+          {canOpenSign && signatureRequired && signOpen && (
+            <div id="sign-block" className="rounded-lg border bg-card p-5 space-y-4 scroll-mt-32">
               <div>
-                <Label htmlFor="signer-name" className="text-xs">Full legal name *</Label>
-                <Input
-                  id="signer-name"
-                  value={signerName}
-                  onChange={(e) => setSignerName(e.target.value)}
-                  className="mt-1"
-                  placeholder="Jane Doe"
-                />
+                <h3 className="text-base font-semibold flex items-center gap-2">
+                  <PenLine className="w-4 h-4 text-primary" />
+                  Approval &amp; Signature
+                </h3>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  Sign below to accept the scope of work and pricing in this estimate.
+                </p>
               </div>
-              <div>
-                <Label htmlFor="signer-email" className="text-xs">Email *</Label>
-                <Input
-                  id="signer-email"
-                  type="email"
-                  value={signerEmail}
-                  onChange={(e) => setSignerEmail(e.target.value)}
-                  className="mt-1"
-                  placeholder="you@example.com"
-                />
-              </div>
-            </div>
 
-            <div>
-              <Label className="text-xs">Your signature *</Label>
-              <SignatureCanvas
-                ref={sigRef}
-                onChange={setSignatureEmpty}
-                className="mt-1.5"
-              />
-            </div>
-
-            {data.terms_md && (
-              <div>
-                <Label className="text-xs">Terms &amp; Conditions</Label>
-                <div className="mt-1.5 max-h-64 overflow-y-auto rounded-md border border-border bg-muted/20 p-4 prose prose-sm max-w-none">
-                  <ReactMarkdown>{data.terms_md}</ReactMarkdown>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <Label htmlFor="signer-name" className="text-xs">Full legal name *</Label>
+                  <Input
+                    id="signer-name"
+                    value={signerName}
+                    onChange={(e) => setSignerName(e.target.value)}
+                    className="mt-1"
+                    placeholder="Jane Doe"
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="signer-email" className="text-xs">Email *</Label>
+                  <Input
+                    id="signer-email"
+                    type="email"
+                    value={signerEmail}
+                    onChange={(e) => setSignerEmail(e.target.value)}
+                    className="mt-1"
+                    placeholder="you@example.com"
+                  />
                 </div>
               </div>
+
+              <div>
+                <Label className="text-xs">Your signature *</Label>
+                <SignatureCanvas
+                  ref={sigRef}
+                  onChange={setSignatureEmpty}
+                  className="mt-1.5"
+                />
+              </div>
+
+              {data.terms_md && (
+                <div>
+                  <Label className="text-xs">Terms &amp; Conditions</Label>
+                  <div className="mt-1.5 max-h-64 overflow-y-auto rounded-md border border-border bg-muted/20 p-4 prose prose-sm max-w-none">
+                    <ReactMarkdown>{data.terms_md}</ReactMarkdown>
+                  </div>
+                </div>
+              )}
+
+              <label className="flex items-start gap-2 cursor-pointer">
+                <Checkbox
+                  checked={termsAccepted}
+                  onCheckedChange={(v) => setTermsAccepted(v === true)}
+                  className="mt-0.5"
+                />
+                <span className="text-xs text-foreground/80 leading-relaxed">
+                  I have read and agree to the Terms &amp; Conditions. By signing below, I,{' '}
+                  <span className="font-medium">{signerName || '[name]'}</span>, agree to the scope of work and pricing described in Estimate{' '}
+                  <span className="font-medium">{data.estimate_number}</span>, totaling{' '}
+                  <span className="font-medium">{fmt(totals.total)}</span>. This electronic signature has the same legal effect as a handwritten signature under the U.S. ESIGN Act and UETA.
+                </span>
+              </label>
+              <Button
+                size="lg"
+                className="w-full font-semibold text-navy hover:brightness-95"
+                style={{ backgroundColor: brandingProps.brandAccent }}
+                onClick={handleSign}
+                disabled={!canSign || signSubmitting}
+              >
+                {signSubmitting ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <CheckCircle2 className="mr-2 h-4 w-4" />}
+                Sign &amp; Accept Estimate
+              </Button>
+            </div>
+          )}
+
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+            <Button variant="outline" onClick={() => setAgreementOpen(!agreementOpen)} aria-expanded={agreementOpen} aria-controls="agreement-block">
+              <FileText className="mr-2 h-4 w-4" /> View Agreement
+            </Button>
+            {!isSigned && !isDeclined && (
+              <Button variant="outline" disabled title="Awaiting FloorPRO change-request integration">
+                Request Changes
+              </Button>
             )}
-
-            <label className="flex items-start gap-2 cursor-pointer">
-              <Checkbox
-                checked={termsAccepted}
-                onCheckedChange={(v) => setTermsAccepted(v === true)}
-                className="mt-0.5"
-              />
-              <span className="text-xs text-foreground/80 leading-relaxed">
-                I have read and agree to the Terms &amp; Conditions. By signing below, I,{' '}
-                <span className="font-medium">{signerName || '[name]'}</span>, agree to the scope of work and pricing described in Estimate{' '}
-                <span className="font-medium">{data.estimate_number}</span>, totaling{' '}
-                <span className="font-medium">{fmt(Number(data.total))}</span>. This electronic signature has the same legal effect as a handwritten signature under the U.S. ESIGN Act and UETA.
-              </span>
-            </label>
+            <Button variant="outline" onClick={handleDownload} disabled={downloading}>
+              {downloading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Download className="mr-2 h-4 w-4" />}
+              Download PDF
+            </Button>
           </div>
-        )}
+        </div>
 
+        {agreementOpen && (
+          <section id="agreement-block" className="rounded-lg border bg-card p-5">
+            <h2 className="mb-3 text-base font-semibold">Agreement</h2>
+            {data.terms_md ? (
+              <div className="prose prose-sm max-w-none"><ReactMarkdown>{data.terms_md}</ReactMarkdown></div>
+            ) : <p className="text-sm text-muted-foreground">No agreement has been attached to this estimate.</p>}
+          </section>
+        )}
         {!isSigned && !isDeclined && action === 'decline' && (
           <div className="space-y-3 rounded-lg border bg-card p-4">
             <p className="text-sm font-medium">Let us know why (optional)</p>
@@ -500,39 +499,6 @@ export default function PublicEstimate() {
         </p>
       </div>
 
-      {canOpenSign && signatureRequired && !isSigned && (
-        <div className="fixed bottom-0 inset-x-0 z-30 border-t border-border bg-background/95 backdrop-blur">
-          <div className="max-w-3xl mx-auto px-4 py-3 flex flex-col sm:flex-row gap-2">
-            <Button
-              size="lg"
-              className="w-full sm:flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold"
-              onClick={handleSign}
-              disabled={!canSign || signSubmitting}
-            >
-              {signSubmitting ? (
-                <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-              ) : (
-                <CheckCircle2 className="w-4 h-4 mr-2" />
-              )}
-              Sign &amp; Accept Estimate
-            </Button>
-            <div className="grid grid-cols-2 sm:flex gap-2">
-              <Button variant="outline" onClick={handleDownload} disabled={downloading}>
-                {downloading ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <Download className="w-4 h-4 mr-2" />}
-                PDF
-              </Button>
-              <Button
-                variant="outline"
-                className="border-destructive/40 text-destructive hover:bg-destructive/10 hover:text-destructive"
-                onClick={() => setAction('decline')}
-              >
-                <XCircle className="w-4 h-4 mr-2" /> Decline
-              </Button>
-            </div>
-          </div>
-        </div>
-      )}
-
       {showConfirm && (
         <div className="fixed inset-0 z-50 bg-background/95 backdrop-blur flex items-center justify-center p-6">
           <div className="max-w-md text-center animate-in fade-in zoom-in-95 duration-500">
@@ -569,6 +535,7 @@ export default function PublicEstimate() {
         <EstimatePrintable
           ref={printableRef}
           printMode
+          publicLayout
           data={printableData}
           branding={brandingProps}
           signature={

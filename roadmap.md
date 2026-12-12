@@ -33,3 +33,9 @@
 - [x] Correct SMS icons, footer social links and official public contact email.
 - [x] Reuse the mobile estimate bar on the four isolated service pages without changing other bars.
 - [x] Correct the existing homepage dust differential data (not currently rendered); nine mobile pages, four desktop pages and estimate navigation verified, 13 tests passed; no leads or publication.
+
+# Public estimate layout
+- [x] Update only public estimate presentation and click-to-open signing, preserving RPC/security and other PDF consumers.
+- [x] Verify 393px/1280px, recalculated consent total, signature validation/clear/undo, single mocked signing call, expired/declined/signed/invalid states and PDF download; three calculation tests pass, no real signatures or publication.
+
+- [ ] Request Changes: FloorPRO snapshot confirms email/phone links only, no internal estimate-change submission; awaiting owner choice to copy that behavior or keep disabled until FloorPRO provides an internal contract.

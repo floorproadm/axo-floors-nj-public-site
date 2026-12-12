@@ -16,3 +16,6 @@
 - Send Meta Lead through reportMetaConversion only, using the linked connector gateway credentials inside the handler and the browser's event_id; never add a parallel direct-token transport. Require original request IP and user-agent, preserve available permitted cookies/matching fields, and skip missing request metadata or empty user_data without inventing identifiers. Log only fixed skip reasons and allowlisted provider receipt fields. Why: one server copy preserves deduplication without exposing customer data or credentials.
 
 - Reuse the router-independent StickyEstimateBar presentation in dedicated service routes; legacy MobileStickyCTA keeps its own pathname gating and client navigation. Why: isolated SSR pages need the same mobile actions without mounting another App shell or altering existing bars.
+
+- Scope the public estimate document variant through EstimatePrintable.publicLayout, sharing recalcTotals with legal consent and retaining the existing read/sign/IP handlers; do not alter other printable consumers or invent a change-request RPC. Why: public signing presentation must not change document security or unrelated PDFs.
+- PublicEstimate passes a lazily loaded html2canvas-pro renderer to exportElementToPdf; other consumers retain the default renderer. Why: public PDF capture must support current CSS colors without changing unrelated exports.
