@@ -6,6 +6,7 @@ import {
   isLegacyAppPath,
   isPrivateAppPath,
 } from "./legacy-app-routes";
+import { Route as CatchAll } from "@/routes/$";
 
 const appSource = readFileSync(new URL("../App.tsx", import.meta.url), "utf8");
 const catchAllSource = readFileSync(new URL("../routes/$.tsx", import.meta.url), "utf8");
@@ -103,9 +104,23 @@ describe("legacy App routes list (real 404 in the catch-all)", () => {
     for (const r of servedByApp) expect(LEGACY_APP_ROUTES as readonly string[]).toContain(r);
   });
 
-  it("the catch-all sends X-Robots-Tag noindex for private paths", () => {
-    expect(catchAllSource).toMatch(
-      /if \(isPrivateAppPath\(path\)\)[^\n]*"X-Robots-Tag", "noindex, nofollow"/,
-    );
+  it.each([
+    ["/portal/abc", "noindex, nofollow", 200],
+    ["/shared/abc", "noindex, nofollow", 200],
+    ["/auth", "noindex, nofollow", 200],
+    ["/about", null, 200],
+    ["/get-started", null, 200],
+    ["/nope", "noindex", 404],
+  ])("catch-all handler: %s -> X-Robots-Tag %s", async (path, header, status) => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const handler = (CatchAll.options as any).server.handlers.ANY;
+    const ctx = { response: new Response("app shell", { status: 200 }) };
+    const result = await handler({
+      request: new Request(`https://axofloorsnj.com${path}`),
+      next: async () => ctx,
+    });
+    const response = result instanceof Response ? result : result.response;
+    expect(response.status).toBe(status);
+    expect(response.headers.get("X-Robots-Tag")).toBe(header);
   });
 });

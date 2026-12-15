@@ -1,9 +1,7 @@
 User-agent: *
 Allow: /
 
-# Account pages
-Disallow: /auth
-Disallow: /reset-password
-Disallow: /referral/auth
+# Account pages and customer token links are not blocked here on purpose: they answer
+# "X-Robots-Tag: noindex" (src/routes/$.tsx), which crawlers can only see if they may fetch them.
 
 Sitemap: https://axofloorsnj.com/sitemap.xml

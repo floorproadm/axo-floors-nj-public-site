@@ -14,7 +14,14 @@ export const Route = createFileRoute("/$")({
         if (!isLegacyAppPath(path)) return notFoundResponse();
         const result = await next();
         // Token links and account pages must never be indexed, even if a link leaks.
-        if (isPrivateAppPath(path)) (result as { response?: Response }).response?.headers.set("X-Robots-Tag", "noindex, nofollow");
+        if (isPrivateAppPath(path)) {
+          const response = result instanceof Response ? result : (result as { response?: Response }).response;
+          try {
+            response?.headers.set("X-Robots-Tag", "noindex, nofollow");
+          } catch {
+            // Immutable headers: the robots meta from head() still applies.
+          }
+        }
         return result;
       },
     },
