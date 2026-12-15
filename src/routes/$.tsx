@@ -9,7 +9,7 @@ export const Route = createFileRoute("/$")({
   // Real 404 for URLs the legacy App does not know; known paths continue to the client-rendered App.
   server: {
     handlers: {
-      GET: ({ request, next }) => (isLegacyAppPath(new URL(request.url).pathname) ? next() : notFoundResponse()),
+      ANY: ({ request, next }) => (isLegacyAppPath(new URL(request.url).pathname) ? next() : notFoundResponse()),
     },
   },
   head: ({ params }) => {

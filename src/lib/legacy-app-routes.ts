@@ -45,8 +45,16 @@ export const LEGACY_APP_ROUTES = [
 ] as const;
 
 // react-router matches case-insensitively and ignores a trailing slash; do the same.
+const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const matchers = LEGACY_APP_ROUTES.map(
-  (route) => new RegExp(`^${route.replace(/:[^/]+/g, "[^/]+")}$`, "i"),
+  (route) =>
+    new RegExp(
+      `^${route
+        .split("/")
+        .map((segment) => (segment.startsWith(":") ? "[^/]+" : escapeRegExp(segment)))
+        .join("/")}$`,
+      "i",
+    ),
 );
 
 export function isLegacyAppPath(pathname: string): boolean {

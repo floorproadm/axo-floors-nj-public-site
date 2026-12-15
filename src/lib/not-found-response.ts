@@ -1,6 +1,6 @@
 /**
- * Server-side 404 for URLs no route knows. Same page as the hidden vinyl URL
- * (src/lib/vinyl-page-hidden.ts): status 404, noindex, links back to the site.
+ * Server-side 404 page: unknown URLs (src/routes/$.tsx) and hidden pages such as
+ * /vinyl-plank-flooring. Status 404, noindex, links back to the site.
  */
 const BODY = [
   "<!doctype html>",

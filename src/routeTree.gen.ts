@@ -20,6 +20,7 @@ import { Route as RefinishRouteImport } from './routes/refinish'
 import { Route as RefinishingRouteImport } from './routes/refinishing'
 import { Route as SandingAndRefinishRouteImport } from './routes/sanding-and-refinish'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as StaircaseRouteImport } from './routes/staircase'
 import { Route as StairsRouteImport } from './routes/stairs'
 import { Route as VinylPlankFlooringRouteImport } from './routes/vinyl-plank-flooring'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
@@ -86,6 +87,11 @@ const SandingAndRefinishRoute = SandingAndRefinishRouteImport.update({
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StaircaseRoute = StaircaseRouteImport.update({
+  id: '/staircase',
+  path: '/staircase',
   getParentRoute: () => rootRouteImport,
 } as any)
 const StairsRoute = StairsRouteImport.update({
@@ -165,6 +171,7 @@ export interface FileRoutesByFullPath {
   '/refinishing': typeof RefinishingRoute
   '/sanding-and-refinish': typeof SandingAndRefinishRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/staircase': typeof StaircaseRoute
   '/stairs': typeof StairsRoute
   '/vinyl-plank-flooring': typeof VinylPlankFlooringRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -190,6 +197,7 @@ export interface FileRoutesByTo {
   '/refinishing': typeof RefinishingRoute
   '/sanding-and-refinish': typeof SandingAndRefinishRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/staircase': typeof StaircaseRoute
   '/stairs': typeof StairsRoute
   '/vinyl-plank-flooring': typeof VinylPlankFlooringRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -216,6 +224,7 @@ export interface FileRoutesById {
   '/refinishing': typeof RefinishingRoute
   '/sanding-and-refinish': typeof SandingAndRefinishRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/staircase': typeof StaircaseRoute
   '/stairs': typeof StairsRoute
   '/vinyl-plank-flooring': typeof VinylPlankFlooringRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -243,6 +252,7 @@ export interface FileRouteTypes {
     | '/refinishing'
     | '/sanding-and-refinish'
     | '/sitemap.xml'
+    | '/staircase'
     | '/stairs'
     | '/vinyl-plank-flooring'
     | '/blog/$slug'
@@ -268,6 +278,7 @@ export interface FileRouteTypes {
     | '/refinishing'
     | '/sanding-and-refinish'
     | '/sitemap.xml'
+    | '/staircase'
     | '/stairs'
     | '/vinyl-plank-flooring'
     | '/blog/$slug'
@@ -293,6 +304,7 @@ export interface FileRouteTypes {
     | '/refinishing'
     | '/sanding-and-refinish'
     | '/sitemap.xml'
+    | '/staircase'
     | '/stairs'
     | '/vinyl-plank-flooring'
     | '/blog/$slug'
@@ -319,6 +331,7 @@ export interface RootRouteChildren {
   RefinishingRoute: typeof RefinishingRoute
   SandingAndRefinishRoute: typeof SandingAndRefinishRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  StaircaseRoute: typeof StaircaseRoute
   StairsRoute: typeof StairsRoute
   VinylPlankFlooringRoute: typeof VinylPlankFlooringRoute
   BlogSlugRoute: typeof BlogSlugRoute
@@ -410,6 +423,13 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/staircase': {
+      id: '/staircase'
+      path: '/staircase'
+      fullPath: '/staircase'
+      preLoaderRoute: typeof StaircaseRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/stairs': {
@@ -511,6 +531,7 @@ const rootRouteChildren: RootRouteChildren = {
   RefinishingRoute: RefinishingRoute,
   SandingAndRefinishRoute: SandingAndRefinishRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  StaircaseRoute: StaircaseRoute,
   StairsRoute: StairsRoute,
   VinylPlankFlooringRoute: VinylPlankFlooringRoute,
   BlogSlugRoute: BlogSlugRoute,
