@@ -9,6 +9,7 @@ import {
   monmouthFeaturedTowns,
   monmouthTownLinks,
 } from "@/data/countyHubs";
+import { MONMOUTH_FAQS } from "@/pages/MonmouthCountyHub";
 
 const read = (p: string) => readFileSync(new URL(p, import.meta.url), "utf8");
 const routeSource = read("../routes/service-areas.new-jersey.monmouth-county.tsx");
@@ -51,7 +52,7 @@ describe("Monmouth County hub", () => {
   });
 
   it("reuses the approved /refinishing FAQ answers word for word", () => {
-    const answers = [...pageSource.matchAll(/\["(How much|How long|Can I stay|Can I change)[^"]*", "([^"]+)"\]/g)].map((m) => m[2]);
+    const answers = MONMOUTH_FAQS.filter(([q]) => /^(How much|How long|Can I stay|Can I change)/.test(q)).map(([, a]) => a);
     expect(answers).toHaveLength(4);
     for (const a of answers) expect(refinishingSource).toContain(a);
   });
