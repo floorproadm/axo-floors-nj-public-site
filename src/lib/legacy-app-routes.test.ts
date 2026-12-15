@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
-import { LEGACY_APP_ROUTES, isLegacyAppPath } from "./legacy-app-routes";
+import {
+  LEGACY_APP_ROUTES,
+  PRIVATE_APP_ROUTES,
+  isLegacyAppPath,
+  isPrivateAppPath,
+} from "./legacy-app-routes";
 
 const appSource = readFileSync(new URL("../App.tsx", import.meta.url), "utf8");
 const catchAllSource = readFileSync(new URL("../routes/$.tsx", import.meta.url), "utf8");
@@ -60,8 +65,47 @@ describe("legacy App routes list (real 404 in the catch-all)", () => {
   });
 
   it("the catch-all route checks the list on the server and otherwise renders the App", () => {
+    expect(catchAllSource).toMatch(/ANY: async \(\{ request, next \}\) =>/);
+    expect(catchAllSource).toMatch(/if \(!isLegacyAppPath\(path\)\) return notFoundResponse\(\);/);
+    expect(catchAllSource).toMatch(/const result = await next\(\);/);
+  });
+
+  it.each([
+    "/shared/abc",
+    "/share/before-after/abc",
+    "/proposal/abc",
+    "/proposal/abc/invoice",
+    "/portal/abc",
+    "/auth",
+    "/referral/auth",
+    "/reset-password",
+    "/Portal/ABC/",
+  ])("marks %s as private (noindex)", (path) => {
+    expect(isPrivateAppPath(path)).toBe(true);
+  });
+
+  it.each([
+    "/",
+    "/about",
+    "/gallery",
+    "/get-started",
+    "/referral-program",
+    "/service-areas/new-jersey/rumson",
+    "/proposal",
+  ])("keeps %s public", (path) => {
+    expect(isPrivateAppPath(path)).toBe(false);
+  });
+
+  it("every private route the App serves is also in the App route list", () => {
+    const servedByApp = PRIVATE_APP_ROUTES.filter(
+      (r) => !["/invoice/:token", "/estimate/:token", "/m/:token"].includes(r),
+    );
+    for (const r of servedByApp) expect(LEGACY_APP_ROUTES as readonly string[]).toContain(r);
+  });
+
+  it("the catch-all sends X-Robots-Tag noindex for private paths", () => {
     expect(catchAllSource).toMatch(
-      /ANY: \(\{ request, next \}\) =>\s*\(?isLegacyAppPath\(new URL\(request\.url\)\.pathname\) \? next\(\) : notFoundResponse\(\)/,
+      /if \(isPrivateAppPath\(path\)\)[^\n]*"X-Robots-Tag", "noindex, nofollow"/,
     );
   });
 });

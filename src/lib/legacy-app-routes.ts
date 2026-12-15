@@ -45,18 +45,43 @@ export const LEGACY_APP_ROUTES = [
 
 // react-router matches case-insensitively and ignores a trailing slash; do the same.
 const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-const matchers = LEGACY_APP_ROUTES.map(
-  (route) =>
-    new RegExp(
-      `^${route
-        .split("/")
-        .map((segment) => (segment.startsWith(":") ? "[^/]+" : escapeRegExp(segment)))
-        .join("/")}$`,
-      "i",
-    ),
-);
+const toMatcher = (route: string) =>
+  new RegExp(
+    `^${route
+      .split("/")
+      .map((segment) => (segment.startsWith(":") ? "[^/]+" : escapeRegExp(segment)))
+      .join("/")}$`,
+    "i",
+  );
+const matchers = LEGACY_APP_ROUTES.map(toMatcher);
 
 export function isLegacyAppPath(pathname: string): boolean {
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") || "/" : pathname;
   return matchers.some((m) => m.test(path));
+}
+
+/**
+ * Legacy App paths that are private: links that carry a customer token, and account pages.
+ * The catch-all marks them noindex (X-Robots-Tag header and robots meta) so a leaked link
+ * never shows up in search results.
+ */
+export const PRIVATE_APP_ROUTES = [
+  "/shared/:token",
+  "/share/before-after/:token",
+  "/proposal/:token",
+  "/proposal/:token/invoice",
+  "/portal/:token",
+  "/invoice/:token",
+  "/estimate/:token",
+  "/m/:token",
+  "/auth",
+  "/referral/auth",
+  "/reset-password",
+] as const;
+
+const privateMatchers = PRIVATE_APP_ROUTES.map(toMatcher);
+
+export function isPrivateAppPath(pathname: string): boolean {
+  const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") || "/" : pathname;
+  return privateMatchers.some((m) => m.test(path));
 }
