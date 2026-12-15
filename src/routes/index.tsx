@@ -1,24 +1,26 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ClientOnly } from "@tanstack/react-router";
-import App from "../App";
+import { Router, type To } from "react-router-dom";
+import Index from "@/pages/Index";
+import { StickyEstimateBar } from "@/components/shared/MobileStickyCTA";
+import { homeHead } from "@/lib/home-seo";
 
+// Server-rendered home (same pattern as /installation): Google receives the page's text and H1
+// in the first response. The site-wide LocalBusiness JSON-LD stays in __root.tsx.
 export const Route = createFileRoute("/")({
-  ssr: false,
-  head: () => ({ meta: [
-    { title: "AXO Floors NJ — Hardwood Installation & Refinishing" },
-    { name: "description", content: "Hardwood flooring installation, sanding and refinishing by AXO Floors in New Jersey, New York and Pennsylvania." },
-    { property: "og:title", content: "AXO Floors NJ — Hardwood Installation & Refinishing" },
-    { property: "og:description", content: "Hardwood flooring installation, sanding and refinishing by AXO Floors in New Jersey, New York and Pennsylvania." },
-    { property: "og:type", content: "website" },
-    { name: "twitter:card", content: "summary_large_image" },
-  ] }),
-  component: AppRoute,
+  ssr: true,
+  head: homeHead,
+  component: HomeRoute,
 });
 
-function AppRoute() {
-  return (
-    <ClientOnly fallback={<div style={{ minHeight: "100vh" }} />}>
-      <App />
-    </ClientOnly>
-  );
+const href = (to: To) => typeof to === "string" ? to : `${to.pathname ?? ""}${to.search ?? ""}${to.hash ?? ""}`;
+const navigator = {
+  createHref: href,
+  push: (to: To) => window.location.assign(href(to)),
+  replace: (to: To) => window.location.replace(href(to)),
+  go: (n: number) => window.history.go(n),
+};
+
+// Full-page navigation boundary, with no second App shell.
+function HomeRoute() {
+  return <Router location="/" navigator={navigator}><Index /><StickyEstimateBar pathname="/" fullPageNavigation /></Router>;
 }
