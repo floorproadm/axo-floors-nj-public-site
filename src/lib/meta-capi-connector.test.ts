@@ -23,7 +23,9 @@ const input = { data: {
   event_source_url: "https://axofloorsnj.com/contact",
 } };
 
-describe("Meta connector server transport", () => {
+// Hard guard: outside vitest.meta.config.ts this file would reach the production backend.
+// Run it only with: npx vitest run -c vitest.meta.config.ts
+describe.skipIf(process.env.META_CONNECTOR_UNIT !== "1")("Meta connector server transport", () => {
   beforeEach(() => {
     requestHeaders.current = { "user-agent": "Synthetic validation", "cf-connecting-ip": "192.0.2.1" };
     vi.stubEnv("LOVABLE_API_KEY", "synthetic-gateway-key");
