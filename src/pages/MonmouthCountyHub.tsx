@@ -163,9 +163,9 @@ export default function MonmouthCountyHub() {
             </div>
             <Accordion type="single" collapsible className="mt-10 rounded-lg bg-card px-5 shadow-sm md:px-8">
               {MONMOUTH_FAQS.map(([q, a], i) => (
-                <AccordionItem key={q} value={`q${i}`}>
+                <AccordionItem key={q} value={`q${i}`} className="[&_[role=region][data-state=closed]]:hidden">
                   <AccordionTrigger className="text-left font-heading text-base font-semibold">{q}</AccordionTrigger>
-                  <AccordionContent className="leading-relaxed text-muted-foreground">{a}</AccordionContent>
+                  <AccordionContent forceMount className="leading-relaxed text-muted-foreground">{a}</AccordionContent>
                 </AccordionItem>
               ))}
             </Accordion>

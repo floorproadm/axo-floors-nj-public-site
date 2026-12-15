@@ -15,7 +15,7 @@ export const MONMOUTH_TOWNS: readonly string[] = [
   "Asbury Park", "Atlantic Highlands", "Belmar", "Brielle", "Colts Neck", "Eatontown",
   "Fair Haven", "Freehold", "Hazlet", "Holmdel", "Howell", "Little Silver", "Long Branch",
   "Manalapan", "Manasquan", "Marlboro", "Matawan", "Middletown", "Monmouth Beach", "Neptune",
-  "Ocean Township", "Oceanport", "Red Bank", "Rumson", "Sea Bright", "Sea Girt",
+  "Oakhurst (Ocean Township)", "Oceanport", "Red Bank", "Rumson", "Sea Bright", "Sea Girt",
   "Shrewsbury", "Spring Lake", "Tinton Falls", "Wall Township", "West Long Branch",
 ];
 
@@ -24,13 +24,21 @@ export const MONMOUTH_FEATURED_SLUGS: readonly string[] = ["long-branch", "fair-
 
 const cityPath = (slug: string) => `/service-areas/new-jersey/${slug}`;
 
+/** Town labels whose page uses a different city name (label -> njLocations cityName). */
+const TOWN_PAGE_ALIASES: Readonly<Record<string, string>> = {
+  "Oakhurst (Ocean Township)": "Oakhurst",
+};
+
 export function monmouthTownLinks(): CountyTownLink[] {
   const pages = new Map(
     getPublishedLocations()
       .filter((l) => l.county === "Monmouth")
       .map((l) => [l.cityName.toLowerCase(), cityPath(l.slug)] as const),
   );
-  return MONMOUTH_TOWNS.map((name) => ({ name, href: pages.get(name.toLowerCase()) ?? null }));
+  return MONMOUTH_TOWNS.map((name) => ({
+    name,
+    href: pages.get((TOWN_PAGE_ALIASES[name] ?? name).toLowerCase()) ?? null,
+  }));
 }
 
 export function monmouthFeaturedTowns(): { name: string; href: string }[] {

@@ -39,7 +39,7 @@ describe("Monmouth County hub", () => {
       if (t.href) expect(publishedPaths.has(t.href)).toBe(true);
     }
     // Towns without a page stay plain text (no invented URLs).
-    expect(links.find((t) => t.name === "Ocean Township")?.href).toBeNull();
+    expect(links.find((t) => t.name === "Oakhurst (Ocean Township)")?.href).toBe("/service-areas/new-jersey/oakhurst");
     expect(links.find((t) => t.name === "Manalapan")?.href).toBeNull();
     expect(links.find((t) => t.name === "Fair Haven")?.href).toBe("/service-areas/new-jersey/fair-haven");
   });
@@ -56,7 +56,20 @@ describe("Monmouth County hub", () => {
     for (const a of answers) expect(refinishingSource).toContain(a);
   });
 
+  it("links every published Monmouth County city page", () => {
+    const linked = new Set(monmouthTownLinks().flatMap((t) => (t.href ? [t.href] : [])));
+    const monmouthPages = getPublishedLocations()
+      .filter((l) => l.county === "Monmouth")
+      .map((l) => `/service-areas/new-jersey/${l.slug}`);
+    for (const path of monmouthPages) expect(linked.has(path)).toBe(true);
+  });
+
+  it("server-renders the FAQ answers that the FAQPage schema lists", () => {
+    expect(pageSource).toMatch(/<AccordionContent forceMount/);
+  });
+
   it("never uses the word dustless", () => {
-    expect(`${pageSource}${routeSource}`.toLowerCase()).not.toContain("dustless");
+    const sources = [pageSource, routeSource, read("../components/county/ServicesShowcase.tsx"), read("../data/countyHubs.ts")];
+    expect(sources.join("").toLowerCase()).not.toContain("dustless");
   });
 });

@@ -64,6 +64,7 @@ export const Route = createFileRoute("/service-areas/new-jersey/monmouth-county"
     links: [{ rel: "canonical", href: URL }],
     scripts: jsonLd.map((data) => ({ type: "application/ld+json", children: JSON.stringify(data) })),
   }),
+  ssr: true,
   component: MonmouthCountyRoute,
 });
 
