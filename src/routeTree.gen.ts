@@ -30,6 +30,7 @@ import { Route as MTokenRouteImport } from './routes/m.$token'
 import { Route as ApiPublicLeadNotifyRouteImport } from './routes/api/public/lead-notify'
 import { Route as ServiceAreasNewJerseyIndexRouteImport } from './routes/service-areas.new-jersey.index'
 import { Route as ServiceAreasNewJerseySlugRouteImport } from './routes/service-areas.new-jersey.$slug'
+import { Route as ServiceAreasNewJerseyMonmouthCountyRouteImport } from './routes/service-areas.new-jersey.monmouth-county'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -138,6 +139,12 @@ const ServiceAreasNewJerseySlugRoute =
     path: '/service-areas/new-jersey/$slug',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ServiceAreasNewJerseyMonmouthCountyRoute =
+  ServiceAreasNewJerseyMonmouthCountyRouteImport.update({
+    id: '/service-areas/new-jersey/monmouth-county',
+    path: '/service-areas/new-jersey/monmouth-county',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -160,6 +167,7 @@ export interface FileRoutesByFullPath {
   '/blog/': typeof BlogIndexRoute
   '/api/public/lead-notify': typeof ApiPublicLeadNotifyRoute
   '/service-areas/new-jersey/$slug': typeof ServiceAreasNewJerseySlugRoute
+  '/service-areas/new-jersey/monmouth-county': typeof ServiceAreasNewJerseyMonmouthCountyRoute
   '/service-areas/new-jersey/': typeof ServiceAreasNewJerseyIndexRoute
 }
 export interface FileRoutesByTo {
@@ -183,6 +191,7 @@ export interface FileRoutesByTo {
   '/blog': typeof BlogIndexRoute
   '/api/public/lead-notify': typeof ApiPublicLeadNotifyRoute
   '/service-areas/new-jersey/$slug': typeof ServiceAreasNewJerseySlugRoute
+  '/service-areas/new-jersey/monmouth-county': typeof ServiceAreasNewJerseyMonmouthCountyRoute
   '/service-areas/new-jersey': typeof ServiceAreasNewJerseyIndexRoute
 }
 export interface FileRoutesById {
@@ -207,6 +216,7 @@ export interface FileRoutesById {
   '/blog/': typeof BlogIndexRoute
   '/api/public/lead-notify': typeof ApiPublicLeadNotifyRoute
   '/service-areas/new-jersey/$slug': typeof ServiceAreasNewJerseySlugRoute
+  '/service-areas/new-jersey/monmouth-county': typeof ServiceAreasNewJerseyMonmouthCountyRoute
   '/service-areas/new-jersey/': typeof ServiceAreasNewJerseyIndexRoute
 }
 export interface FileRouteTypes {
@@ -232,6 +242,7 @@ export interface FileRouteTypes {
     | '/blog/'
     | '/api/public/lead-notify'
     | '/service-areas/new-jersey/$slug'
+    | '/service-areas/new-jersey/monmouth-county'
     | '/service-areas/new-jersey/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -255,6 +266,7 @@ export interface FileRouteTypes {
     | '/blog'
     | '/api/public/lead-notify'
     | '/service-areas/new-jersey/$slug'
+    | '/service-areas/new-jersey/monmouth-county'
     | '/service-areas/new-jersey'
   id:
     | '__root__'
@@ -278,6 +290,7 @@ export interface FileRouteTypes {
     | '/blog/'
     | '/api/public/lead-notify'
     | '/service-areas/new-jersey/$slug'
+    | '/service-areas/new-jersey/monmouth-county'
     | '/service-areas/new-jersey/'
   fileRoutesById: FileRoutesById
 }
@@ -302,6 +315,7 @@ export interface RootRouteChildren {
   BlogIndexRoute: typeof BlogIndexRoute
   ApiPublicLeadNotifyRoute: typeof ApiPublicLeadNotifyRoute
   ServiceAreasNewJerseySlugRoute: typeof ServiceAreasNewJerseySlugRoute
+  ServiceAreasNewJerseyMonmouthCountyRoute: typeof ServiceAreasNewJerseyMonmouthCountyRoute
   ServiceAreasNewJerseyIndexRoute: typeof ServiceAreasNewJerseyIndexRoute
 }
 
@@ -454,6 +468,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServiceAreasNewJerseySlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/service-areas/new-jersey/monmouth-county': {
+      id: '/service-areas/new-jersey/monmouth-county'
+      path: '/service-areas/new-jersey/monmouth-county'
+      fullPath: '/service-areas/new-jersey/monmouth-county'
+      preLoaderRoute: typeof ServiceAreasNewJerseyMonmouthCountyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -478,6 +499,8 @@ const rootRouteChildren: RootRouteChildren = {
   BlogIndexRoute: BlogIndexRoute,
   ApiPublicLeadNotifyRoute: ApiPublicLeadNotifyRoute,
   ServiceAreasNewJerseySlugRoute: ServiceAreasNewJerseySlugRoute,
+  ServiceAreasNewJerseyMonmouthCountyRoute:
+    ServiceAreasNewJerseyMonmouthCountyRoute,
   ServiceAreasNewJerseyIndexRoute: ServiceAreasNewJerseyIndexRoute,
 }
 export const routeTree = rootRouteImport

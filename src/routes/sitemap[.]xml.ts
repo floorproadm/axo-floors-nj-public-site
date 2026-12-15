@@ -13,6 +13,7 @@ const paths = [
   "/referral-program", "/builders", "/realtors",
   "/partner-program", "/wow-pack", "/hub", "/blog",
   "/service-areas/new-jersey",
+  "/service-areas/new-jersey/monmouth-county",
   ...getPublishedLocations()
     .filter((l) => l.indexable)
     .map((l) => `/service-areas/new-jersey/${l.slug}`),
