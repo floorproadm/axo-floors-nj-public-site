@@ -2,7 +2,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
-  MARKETING_HOSTS, OPERATIONAL_ORIGIN, TOKEN_SHAPES, assertOperationalOrigin, operationalRedirect,
+  MARKETING_HOSTS, OPERATIONAL_ORIGIN, TOKEN_SHAPES, assertOperationalOrigin, operationalMethodNotAllowed, operationalRedirect,
 } from "./operational-redirect";
 
 const EST = "a".repeat(48);
@@ -66,8 +66,26 @@ describe("operational token redirects (TB-040 W1, DEC-059)", () => {
       const src = readFileSync(new URL(file, dir), "utf8");
       expect(src).toContain(`createFileRoute("/${route}/$token")`);
       expect(src).toContain(`operationalRedirect("${route}", params.token)`);
+      expect(src).toContain("ANY: () => operationalMethodNotAllowed()");
     }
     expect(files).not.toContain("portal.$token.tsx");
+  });
+
+  it("R12 other methods (POST…) get 405 with no page and the same headers", async () => {
+    const r = operationalMethodNotAllowed();
+    expect(r.status).toBe(405);
+    expect(r.headers.get("Allow")).toBe("GET, HEAD");
+    expect(r.headers.get("Location")).toBeNull();
+    expect(r.headers.get("Cache-Control")).toBe("no-store");
+    expect(r.headers.get("X-Robots-Tag")).toBe("noindex");
+    expect(await r.text()).toBe("");
+  });
+
+  it("R13 a bad destination never throws at module load (it would take every SSR page down)", () => {
+    const code = readFileSync(new URL("./operational-redirect.ts", import.meta.url), "utf8")
+      .replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "");
+    expect(code).not.toMatch(/^assertOperationalOrigin\(/m);
+    expect(code).toMatch(/destinationIsSafe\(\)/);
   });
 
   it("verified shapes are the ones recorded", () => {
