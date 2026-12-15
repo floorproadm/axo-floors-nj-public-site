@@ -41,15 +41,17 @@ interface Props {
 }
 
 /**
- * SSR-renderable copy of CityServiceAreaPage. Identical visual design;
- * differences are mechanical only:
+ * Server-rendered template for every /service-areas/new-jersey/$slug page.
+ * Uses the site's current visual system (dark photo hero, navy/gold accents),
+ * shared with the home, the service pages and the county hub. The legacy
+ * CityServiceAreaPage still has the previous design; do not re-sync the two.
  *   - Uses SafeLink (<a href>) instead of react-router-dom <Link>.
  *   - Uses HeaderSSR / FooterSSR (no router context).
  *   - Does NOT mount SEOHead or LocationStructuredData — metadata,
  *     canonical, robots and BreadcrumbList + Service JSON-LD are emitted
  *     by the TanStack route's head().
- *   - FAQ uses native <details> instead of Radix Accordion so the full
- *     content is in the server HTML and remains accessible without JS.
+ *   - FAQ uses native <details> so the full content is in the server HTML
+ *     and remains accessible without JS.
  */
 
 const transformationImages = [
@@ -271,6 +273,7 @@ const CityPageSSR = ({ location }: Props) => {
             alt="Refinished red oak hardwood foyer by AXO Floors NJ"
             width={1200}
             height={900}
+            fetchPriority="high"
             className="absolute inset-0 -z-10 h-full w-full object-cover object-center"
           />
           <div
@@ -596,7 +599,7 @@ const CityPageSSR = ({ location }: Props) => {
                   key={t.name}
                   className="flex flex-col gap-3.5 rounded-xl bg-card p-7 shadow-lg"
                 >
-                  <div className="flex gap-0.5 text-gold" aria-label="5 out of 5 stars">
+                  <div className="flex gap-0.5 text-gold" role="img" aria-label="5 out of 5 stars">
                     {Array.from({ length: 5 }).map((_, i) => (
                       <Star key={i} className="h-4 w-4 fill-current" aria-hidden="true" />
                     ))}
