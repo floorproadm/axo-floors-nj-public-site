@@ -7,6 +7,7 @@ import Portfolio from "@/components/shared/Portfolio";
 import ReviewsSection from "@/components/shared/ReviewsSection";
 import GoogleBusinessIntegration from "@/components/shared/GoogleBusinessIntegration";
 import SEOHead from "@/components/shared/SEOHead";
+import { HOME_DESCRIPTION, HOME_TITLE, HOME_URL } from "@/lib/home-seo";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Link } from "react-router-dom";
@@ -167,7 +168,7 @@ const Index = () => {
     href: "https://maps.app.goo.gl/WoU2CTPnX6BZ6BTB8"
   }];
   return <div className="min-h-screen">
-      <SEOHead title="AXO Floors NJ - #1 Hardwood Flooring Experts in New Jersey" description="Transform your home with AXO Floors NJ. Expert hardwood installation, refinishing & restoration. 4.9★ rating, licensed & insured. Free estimates - Call (732) 351-8653" keywords="hardwood flooring NJ, floor refinishing New Jersey, flooring installation Newark, wood floor restoration Jersey City, AXO Floors, professional flooring contractors" />
+      <SEOHead title={HOME_TITLE} description={HOME_DESCRIPTION} canonical={HOME_URL} />
       <Header />
       
       {/* Hero Section */}
