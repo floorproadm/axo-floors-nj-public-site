@@ -71,6 +71,15 @@ const Contact = () => {
       });
       return;
     }
+    // The lead RPC rejects a lead with neither email nor phone, so ask for one before sending.
+    if (!formData.email.trim() && !formData.phone.trim()) {
+      toast({
+        title: "How can we reach you?",
+        description: "Please add your email or phone so we can reply",
+        variant: "destructive"
+      });
+      return;
+    }
     setIsSubmitting(true);
     try {
       // Loaded in the browser only: the Supabase client touches localStorage at import, which the server render cannot.
@@ -107,8 +116,9 @@ const Contact = () => {
   };
 
   const isFormValid = useMemo(() => {
-    return formData.name.trim().length > 0 && formData.message.trim().length > 0 && !isSubmitting;
-  }, [formData.name, formData.message, isSubmitting]);
+    const hasContact = formData.email.trim().length > 0 || formData.phone.trim().length > 0;
+    return formData.name.trim().length > 0 && formData.message.trim().length > 0 && hasContact && !isSubmitting;
+  }, [formData.name, formData.message, formData.email, formData.phone, isSubmitting]);
 
   return (
     <div className="min-h-screen">
@@ -167,6 +177,7 @@ const Contact = () => {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <p className="text-sm text-white/60 sm:col-span-2 -mb-2">Email or phone <span className="text-white/60">(one is required)</span></p>
                 <div className="space-y-2">
                   <Label htmlFor="email" className="text-white">Email</Label>
                   <Input

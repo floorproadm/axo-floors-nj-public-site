@@ -43,4 +43,13 @@ describe("/contact server render (Phase 0 PR 4b)", () => {
     expect(head.links).toEqual([{ rel: "canonical", href: "https://axofloorsnj.com/contact" }]);
     expect(JSON.parse(head.scripts[0].children)["@type"]).toBe("ContactPage");
   });
+
+  it("asks for an email or phone before sending (the lead RPC rejects a lead with neither)", () => {
+    expect(contactSource).toMatch(/if \(!formData\.email\.trim\(\) && !formData\.phone\.trim\(\)\) \{/);
+    expect(contactSource).toContain("Please add your email or phone so we can reply");
+    const html = renderToString(createElement(MemoryRouter, { initialEntries: ["/contact"] }, createElement(Contact)));
+    expect(html).toContain("one is required");
+    // the check runs before the Supabase client is loaded
+    expect(contactSource.indexOf("Please add your email or phone")).toBeLessThan(contactSource.indexOf("await loadSupabaseClient()"));
+  });
 });
