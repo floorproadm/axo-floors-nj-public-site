@@ -7,7 +7,11 @@ import { getPublishedLocations, type NJLocation } from "@/data/njLocations";
 
 export const REFINISHING_SERVICE_SLUG = "hardwood-floor-refinishing";
 
-/** Cities whose refinishing page is indexable. Empty until a real local job exists. */
+/**
+ * Cities whose refinishing page is indexable. Empty until a real local job exists.
+ * When adding a slug, in the same PR also link the page from that city's page
+ * (CityPageSSR), so it is reachable by navigation and not only through the sitemap.
+ */
 export const REFINISHING_CITY_INDEXABLE: ReadonlySet<string> = new Set<string>([]);
 
 export const refinishingCityPath = (citySlug: string) =>

@@ -4,6 +4,7 @@ import { createElement } from "react";
 import { renderToString } from "react-dom/server";
 import { MemoryRouter } from "react-router-dom";
 import RefinishingCityPage, { refinishingCityFaqs } from "@/pages/RefinishingCityPage";
+import { Route } from "@/routes/service-areas.new-jersey.$slug_.hardwood-floor-refinishing";
 import { getPublishedLocations } from "@/data/njLocations";
 import { MONMOUTH_COUNTY_PATH } from "@/data/countyHubs";
 import { REFINISH_FAQS } from "@/components/refinishing/sections";
@@ -85,7 +86,7 @@ describe("Refinishing × city pages (City Stack level 3)", () => {
     for (const [, a] of refinishingCityFaqs("Rumson")) expect(approved).toContain(a);
   });
 
-  it("stays out of Google until the owner lists the city (noindex + not in sitemap)", () => {
+  it("stays out of Google until the owner lists the city (noindex + not in sitemap; update when a city is listed)", () => {
     expect(REFINISHING_CITY_INDEXABLE.size).toBe(0);
     expect(locations.every((l) => !isRefinishingCityIndexable(l.slug))).toBe(true);
     expect(indexableRefinishingCityPaths()).toEqual([]);
@@ -93,6 +94,28 @@ describe("Refinishing × city pages (City Stack level 3)", () => {
       /isRefinishingCityIndexable\(loc\.slug\) \? "index, follow" : "noindex, follow"/,
     );
     expect(sitemapSource).toContain("...indexableRefinishingCityPaths()");
+  });
+
+  it("head() emits noindex, a self canonical and a FAQPage equal to the visible FAQ; unknown slugs 404", () => {
+    const loc = locations.find((l) => l.slug === "little-silver")!;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const opts = Route.options as any;
+    const head = opts.head({ loaderData: { loc } });
+    expect(head.meta).toContainEqual({ name: "robots", content: "noindex, follow" });
+    expect(head.links).toEqual([
+      { rel: "canonical", href: `https://axofloorsnj.com${refinishingCityPath("little-silver")}` },
+    ]);
+    const faqLd = head.scripts
+      .map((sc: { children: string }) => JSON.parse(sc.children))
+      .find((d: { "@type": string }) => d["@type"] === "FAQPage");
+    expect(
+      faqLd.mainEntity.map((q: { name: string; acceptedAnswer: { text: string } }) => [
+        q.name,
+        q.acceptedAnswer.text,
+      ]),
+    ).toEqual(refinishingCityFaqs("Little Silver"));
+    expect(opts.loader({ params: { slug: "little-silver" } }).loc.slug).toBe("little-silver");
+    expect(() => opts.loader({ params: { slug: "nowhere" } })).toThrow();
   });
 
   it("server-renders with the mobile estimate bar and a full-page-load router", () => {

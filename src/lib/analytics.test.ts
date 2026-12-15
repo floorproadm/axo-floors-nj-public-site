@@ -28,6 +28,8 @@ describe('GA4 page measurement rules', () => {
   it('removes dynamic path values and referrer customer details', () => {
     expect(safeAnalyticsPage('https://axofloorsnj.com/blog/customer-name')?.page_path).toBe('/blog/article');
     expect(safeAnalyticsPage('https://axofloorsnj.com/service-areas/new-jersey/customer-name')?.page_path).toBe('/service-areas/new-jersey/city');
+    expect(safeAnalyticsPage('https://axofloorsnj.com/service-areas/new-jersey/rumson/hardwood-floor-refinishing?utm_campaign=jane-doe')).toMatchObject({ page_path: '/service-areas/new-jersey/city/hardwood-floor-refinishing', page_title: 'New Jersey City Refinishing | AXO Floors NJ' });
+    expect(safeAnalyticsPage('https://axofloorsnj.com/service-areas/new-jersey/rumson/other-service')).toBeNull();
     expect(safeAnalyticsReferrer('https://example.com/Jane?email=jane@example.com')).toBe('https://example.com/');
   });
 });
