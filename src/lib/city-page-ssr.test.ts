@@ -84,11 +84,20 @@ describe("City page template (City Stack layout)", () => {
     expect(routeSource).toMatch(/<Router location=\{path\}/);
   });
 
-  it("never uses the word dustless", () => {
-    const tpl = readFileSync(
-      new URL("../components/locations/ssr/CityPageSSR.tsx", import.meta.url),
-      "utf8",
-    );
-    expect(tpl.toLowerCase()).not.toContain("dustless");
+  it("never uses the word dustless (rendered pages and shared county components)", () => {
+    for (const loc of locations) {
+      const html = renderToString(
+        createElement(
+          MemoryRouter,
+          { initialEntries: [`/service-areas/new-jersey/${loc.slug}`] },
+          createElement(CityPageSSR, { location: loc }),
+        ),
+      );
+      expect(html.toLowerCase()).not.toContain("dustless");
+    }
+    for (const f of ["ProjectProof.tsx", "WhyAxo.tsx", "ui.tsx", "ServicesShowcase.tsx"]) {
+      const src = readFileSync(new URL(`../components/county/${f}`, import.meta.url), "utf8");
+      expect(src.toLowerCase()).not.toContain("dustless");
+    }
   });
 });
