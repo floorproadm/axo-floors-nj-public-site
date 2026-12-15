@@ -10,7 +10,6 @@ import { AXO_SMS_HREF } from "@/lib/constants";
 import sandingVideo from "@/assets/gallery-social-sanding.mp4.asset.json";
 import beforeAfterVideo from "@/assets/gallery-social-before-after.mp4.asset.json";
 import { Badge } from "@/components/ui/badge";
-import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 
 interface PublicFeedPost {
@@ -77,6 +76,9 @@ const imageMap: Record<string, string> = {
   "before-after-12.png": beforeAfter12,
   "album-cover.png": albumCover,
 };
+
+// Loaded on demand: the Supabase client touches localStorage at import, which the server render cannot.
+const loadSupabase = () => import("@/integrations/supabase/client").then((m) => m.supabase);
 
 const resolveImage = (url?: string) => (url ? imageMap[url] || url : "");
 
@@ -254,6 +256,7 @@ const Gallery = () => {
 
   const fetchFoldersAndProjects = async () => {
     try {
+      const supabase = await loadSupabase();
       const { data: foldersData, error: foldersError } = await supabase
         .from("gallery_folders")
         .select("*")
@@ -292,6 +295,7 @@ const Gallery = () => {
 
   const fetchPublicFeedPosts = async () => {
     try {
+      const supabase = await loadSupabase();
       const { data: posts, error } = await supabase
         .from("feed_posts")
         .select("id, title, description, location, category, tags, created_at")
