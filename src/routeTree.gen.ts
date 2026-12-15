@@ -24,6 +24,9 @@ import { Route as StairsRouteImport } from './routes/stairs'
 import { Route as VinylPlankFlooringRouteImport } from './routes/vinyl-plank-flooring'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
+import { Route as EstimateTokenRouteImport } from './routes/estimate.$token'
+import { Route as InvoiceTokenRouteImport } from './routes/invoice.$token'
+import { Route as MTokenRouteImport } from './routes/m.$token'
 import { Route as ApiPublicLeadNotifyRouteImport } from './routes/api/public/lead-notify'
 import { Route as ServiceAreasNewJerseyIndexRouteImport } from './routes/service-areas.new-jersey.index'
 import { Route as ServiceAreasNewJerseySlugRouteImport } from './routes/service-areas.new-jersey.$slug'
@@ -103,6 +106,21 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
   path: '/blog/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EstimateTokenRoute = EstimateTokenRouteImport.update({
+  id: '/estimate/$token',
+  path: '/estimate/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InvoiceTokenRoute = InvoiceTokenRouteImport.update({
+  id: '/invoice/$token',
+  path: '/invoice/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MTokenRoute = MTokenRouteImport.update({
+  id: '/m/$token',
+  path: '/m/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicLeadNotifyRoute = ApiPublicLeadNotifyRouteImport.update({
   id: '/api/public/lead-notify',
   path: '/api/public/lead-notify',
@@ -136,6 +154,9 @@ export interface FileRoutesByFullPath {
   '/stairs': typeof StairsRoute
   '/vinyl-plank-flooring': typeof VinylPlankFlooringRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/estimate/$token': typeof EstimateTokenRoute
+  '/invoice/$token': typeof InvoiceTokenRoute
+  '/m/$token': typeof MTokenRoute
   '/blog/': typeof BlogIndexRoute
   '/api/public/lead-notify': typeof ApiPublicLeadNotifyRoute
   '/service-areas/new-jersey/$slug': typeof ServiceAreasNewJerseySlugRoute
@@ -156,6 +177,9 @@ export interface FileRoutesByTo {
   '/stairs': typeof StairsRoute
   '/vinyl-plank-flooring': typeof VinylPlankFlooringRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/estimate/$token': typeof EstimateTokenRoute
+  '/invoice/$token': typeof InvoiceTokenRoute
+  '/m/$token': typeof MTokenRoute
   '/blog': typeof BlogIndexRoute
   '/api/public/lead-notify': typeof ApiPublicLeadNotifyRoute
   '/service-areas/new-jersey/$slug': typeof ServiceAreasNewJerseySlugRoute
@@ -177,6 +201,9 @@ export interface FileRoutesById {
   '/stairs': typeof StairsRoute
   '/vinyl-plank-flooring': typeof VinylPlankFlooringRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/estimate/$token': typeof EstimateTokenRoute
+  '/invoice/$token': typeof InvoiceTokenRoute
+  '/m/$token': typeof MTokenRoute
   '/blog/': typeof BlogIndexRoute
   '/api/public/lead-notify': typeof ApiPublicLeadNotifyRoute
   '/service-areas/new-jersey/$slug': typeof ServiceAreasNewJerseySlugRoute
@@ -199,6 +226,9 @@ export interface FileRouteTypes {
     | '/stairs'
     | '/vinyl-plank-flooring'
     | '/blog/$slug'
+    | '/estimate/$token'
+    | '/invoice/$token'
+    | '/m/$token'
     | '/blog/'
     | '/api/public/lead-notify'
     | '/service-areas/new-jersey/$slug'
@@ -219,6 +249,9 @@ export interface FileRouteTypes {
     | '/stairs'
     | '/vinyl-plank-flooring'
     | '/blog/$slug'
+    | '/estimate/$token'
+    | '/invoice/$token'
+    | '/m/$token'
     | '/blog'
     | '/api/public/lead-notify'
     | '/service-areas/new-jersey/$slug'
@@ -239,6 +272,9 @@ export interface FileRouteTypes {
     | '/stairs'
     | '/vinyl-plank-flooring'
     | '/blog/$slug'
+    | '/estimate/$token'
+    | '/invoice/$token'
+    | '/m/$token'
     | '/blog/'
     | '/api/public/lead-notify'
     | '/service-areas/new-jersey/$slug'
@@ -260,6 +296,9 @@ export interface RootRouteChildren {
   StairsRoute: typeof StairsRoute
   VinylPlankFlooringRoute: typeof VinylPlankFlooringRoute
   BlogSlugRoute: typeof BlogSlugRoute
+  EstimateTokenRoute: typeof EstimateTokenRoute
+  InvoiceTokenRoute: typeof InvoiceTokenRoute
+  MTokenRoute: typeof MTokenRoute
   BlogIndexRoute: typeof BlogIndexRoute
   ApiPublicLeadNotifyRoute: typeof ApiPublicLeadNotifyRoute
   ServiceAreasNewJerseySlugRoute: typeof ServiceAreasNewJerseySlugRoute
@@ -373,6 +412,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/estimate/$token': {
+      id: '/estimate/$token'
+      path: '/estimate/$token'
+      fullPath: '/estimate/$token'
+      preLoaderRoute: typeof EstimateTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/invoice/$token': {
+      id: '/invoice/$token'
+      path: '/invoice/$token'
+      fullPath: '/invoice/$token'
+      preLoaderRoute: typeof InvoiceTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/m/$token': {
+      id: '/m/$token'
+      path: '/m/$token'
+      fullPath: '/m/$token'
+      preLoaderRoute: typeof MTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/lead-notify': {
       id: '/api/public/lead-notify'
       path: '/api/public/lead-notify'
@@ -412,6 +472,9 @@ const rootRouteChildren: RootRouteChildren = {
   StairsRoute: StairsRoute,
   VinylPlankFlooringRoute: VinylPlankFlooringRoute,
   BlogSlugRoute: BlogSlugRoute,
+  EstimateTokenRoute: EstimateTokenRoute,
+  InvoiceTokenRoute: InvoiceTokenRoute,
+  MTokenRoute: MTokenRoute,
   BlogIndexRoute: BlogIndexRoute,
   ApiPublicLeadNotifyRoute: ApiPublicLeadNotifyRoute,
   ServiceAreasNewJerseySlugRoute: ServiceAreasNewJerseySlugRoute,
