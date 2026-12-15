@@ -9,7 +9,7 @@ const publicPages: Record<string, string> = {
   '/blog': 'Journal', '/get-started': 'Get Started', '/schedule-estimate': 'Schedule Estimate',
   '/quiz': 'Floor Estimate', '/thank-you': 'Thank You', '/hub': 'Links', '/builders': 'Builders',
   '/realtors': 'Realtors', '/builder-offer': 'Builder Partnerships', '/partner-program': 'Partner Program',
-  '/referral-program': 'Referral Program', '/campaign': 'Campaign', '/wow-pack': 'Wow Pack',
+  '/referral-program': 'Referral Program', '/campaign': 'Campaign',
   '/review-request': 'Review Request', '/service-areas/new-jersey': 'New Jersey Service Areas',
 };
 

@@ -10,9 +10,9 @@ const BASE_URL = PUBLIC_SITE_URL;
 // service-area entries are now emitted here so blog posts can be dynamic.
 const paths = [
   "/", "/installation", "/refinishing", "/stairs",
-  "/gallery", "/stain-gallery", "/about", "/contact", "/get-started", "/schedule-estimate",
+  "/gallery", "/stain-gallery", "/finishes", "/about", "/contact", "/get-started", "/schedule-estimate",
   "/referral-program", "/builders", "/realtors",
-  "/partner-program", "/wow-pack", "/hub", "/blog",
+  "/partner-program", "/hub", "/blog", "/privacy-policy",
   "/service-areas/new-jersey",
   "/service-areas/new-jersey/monmouth-county",
   ...getPublishedLocations()

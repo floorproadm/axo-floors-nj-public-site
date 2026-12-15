@@ -31,7 +31,6 @@ import Realtors from "./pages/Realtors";
 import ShareBeforeAfter from "./pages/ShareBeforeAfter";
 import Auth from "./pages/Auth";
 
-import WowPack from "./pages/WowPack";
 import ReviewRequest from "./pages/ReviewRequest";
 import NotFound from "./pages/NotFound";
 import SharedPost from "./pages/SharedPost";
@@ -85,7 +84,6 @@ const App = () => {
                   <Route path="/partner-program" element={<PartnerProgram />} />
                   <Route path="/floor-diagnostic" element={<Navigate to="/get-started" replace />} />
                   
-                  <Route path="/wow-pack" element={<WowPack />} />
                   <Route path="/review-request" element={<ReviewRequest />} />
                   <Route path="/shared/:token" element={<SharedPost />} />
                   <Route path="/share/before-after/:token" element={<ShareBeforeAfter />} />

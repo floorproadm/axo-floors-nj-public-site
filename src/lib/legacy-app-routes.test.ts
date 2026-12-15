@@ -44,6 +44,7 @@ describe("legacy App routes list (real 404 in the catch-all)", () => {
     "/shared/",
     "/service-areas/new-jersey/rumson/other",
     "/about-us",
+    "/wow-pack",
     "/aboutx",
     "/hub.html",
   ])("answers 404 for %s", (path) => {
