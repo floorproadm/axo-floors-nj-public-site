@@ -3,7 +3,7 @@ import { Router, type To } from "react-router-dom";
 import About from "@/pages/About";
 import { StickyEstimateBar } from "@/components/shared/MobileStickyCTA";
 
-const title = "About AXO Floors | Family-Owned Hardwood Flooring in NJ, NY & PA";
+const title = "About AXO Floors | Father-and-Son Flooring in NJ, NY & PA";
 const description =
   "Meet AXO Floors, a family-owned hardwood flooring company led by Ademir and Eduardo, installing and refinishing floors across NJ, NY and PA for over a decade.";
 const url = "https://axofloorsnj.com/about";
@@ -30,7 +30,7 @@ export const Route = createFileRoute("/about")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "AboutPage",
-          name: title,
+          name: "About AXO Floors",
           url,
           about: { "@id": "https://axofloorsnj.com" },
         }),
