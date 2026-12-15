@@ -38,8 +38,8 @@ describe("Monmouth County hub", () => {
     for (const t of links) {
       if (t.href) expect(publishedPaths.has(t.href)).toBe(true);
     }
-    // Towns without a page stay plain text (no invented URLs).
     expect(links.find((t) => t.name === "Oakhurst (Ocean Township)")?.href).toBe("/service-areas/new-jersey/oakhurst");
+    // Towns without a page stay plain text (no invented URLs).
     expect(links.find((t) => t.name === "Manalapan")?.href).toBeNull();
     expect(links.find((t) => t.name === "Fair Haven")?.href).toBe("/service-areas/new-jersey/fair-haven");
   });
