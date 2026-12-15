@@ -1,10 +1,10 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
+import { Router } from "react-router-dom";
 import { getLocationBySlug } from "@/data/njLocations";
 import { PUBLIC_SITE_URL } from "@/lib/constants";
 import CityPageSSR from "@/components/locations/ssr/CityPageSSR";
 import NotFoundShell from "@/components/locations/ssr/NotFoundShell";
 import { StickyEstimateBar } from "@/components/shared/MobileStickyCTA";
-
 
 /**
  * SSR city route. Owns the HTTP status code, initial <head>, and the
@@ -109,13 +109,29 @@ export const Route = createFileRoute("/service-areas/new-jersey/$slug")({
   notFoundComponent: NotFoundShell,
 });
 
+const toHref = (to: unknown) =>
+  typeof to === "string"
+    ? to
+    : `${(to as { pathname?: string }).pathname ?? ""}${(to as { search?: string }).search ?? ""}${(to as { hash?: string }).hash ?? ""}`;
+
+// Server-rendered shell; links do full page loads so analytics sees one page load per visit.
+const navigator = {
+  createHref: toHref,
+  push: (to: unknown) => window.location.assign(toHref(to)),
+  replace: (to: unknown) => window.location.replace(toHref(to)),
+  go: (n: number) => window.history.go(n),
+  back: () => window.history.back(),
+  forward: () => window.history.forward(),
+};
+
 function CityComponent() {
   const { loc } = Route.useLoaderData();
+  const path = `/service-areas/new-jersey/${loc.slug}`;
   return (
-    <>
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    <Router location={path} navigator={navigator as any}>
       <CityPageSSR location={loc} />
-      <StickyEstimateBar pathname={`/service-areas/new-jersey/${loc.slug}`} fullPageNavigation />
-    </>
+      <StickyEstimateBar pathname={path} fullPageNavigation />
+    </Router>
   );
 }
-
