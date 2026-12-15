@@ -48,6 +48,7 @@ export default function SharedPost() {
       <SEOHead
         title={post.title || "Post compartilhado"}
         description={post.description || "Veja este post compartilhado"}
+        robots="noindex, nofollow"
       />
       <div className="min-h-screen bg-background">
         <div className="max-w-2xl mx-auto px-4 py-8 space-y-6">
