@@ -23,6 +23,7 @@ import { Route as RefinishRouteImport } from './routes/refinish'
 import { Route as RefinishingRouteImport } from './routes/refinishing'
 import { Route as SandingAndRefinishRouteImport } from './routes/sanding-and-refinish'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as StainGalleryRouteImport } from './routes/stain-gallery'
 import { Route as StaircaseRouteImport } from './routes/staircase'
 import { Route as StairsRouteImport } from './routes/stairs'
 import { Route as VinylPlankFlooringRouteImport } from './routes/vinyl-plank-flooring'
@@ -105,6 +106,11 @@ const SandingAndRefinishRoute = SandingAndRefinishRouteImport.update({
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StainGalleryRoute = StainGalleryRouteImport.update({
+  id: '/stain-gallery',
+  path: '/stain-gallery',
   getParentRoute: () => rootRouteImport,
 } as any)
 const StaircaseRoute = StaircaseRouteImport.update({
@@ -192,6 +198,7 @@ export interface FileRoutesByFullPath {
   '/refinishing': typeof RefinishingRoute
   '/sanding-and-refinish': typeof SandingAndRefinishRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/stain-gallery': typeof StainGalleryRoute
   '/staircase': typeof StaircaseRoute
   '/stairs': typeof StairsRoute
   '/vinyl-plank-flooring': typeof VinylPlankFlooringRoute
@@ -221,6 +228,7 @@ export interface FileRoutesByTo {
   '/refinishing': typeof RefinishingRoute
   '/sanding-and-refinish': typeof SandingAndRefinishRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/stain-gallery': typeof StainGalleryRoute
   '/staircase': typeof StaircaseRoute
   '/stairs': typeof StairsRoute
   '/vinyl-plank-flooring': typeof VinylPlankFlooringRoute
@@ -251,6 +259,7 @@ export interface FileRoutesById {
   '/refinishing': typeof RefinishingRoute
   '/sanding-and-refinish': typeof SandingAndRefinishRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/stain-gallery': typeof StainGalleryRoute
   '/staircase': typeof StaircaseRoute
   '/stairs': typeof StairsRoute
   '/vinyl-plank-flooring': typeof VinylPlankFlooringRoute
@@ -282,6 +291,7 @@ export interface FileRouteTypes {
     | '/refinishing'
     | '/sanding-and-refinish'
     | '/sitemap.xml'
+    | '/stain-gallery'
     | '/staircase'
     | '/stairs'
     | '/vinyl-plank-flooring'
@@ -311,6 +321,7 @@ export interface FileRouteTypes {
     | '/refinishing'
     | '/sanding-and-refinish'
     | '/sitemap.xml'
+    | '/stain-gallery'
     | '/staircase'
     | '/stairs'
     | '/vinyl-plank-flooring'
@@ -340,6 +351,7 @@ export interface FileRouteTypes {
     | '/refinishing'
     | '/sanding-and-refinish'
     | '/sitemap.xml'
+    | '/stain-gallery'
     | '/staircase'
     | '/stairs'
     | '/vinyl-plank-flooring'
@@ -370,6 +382,7 @@ export interface RootRouteChildren {
   RefinishingRoute: typeof RefinishingRoute
   SandingAndRefinishRoute: typeof SandingAndRefinishRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  StainGalleryRoute: typeof StainGalleryRoute
   StaircaseRoute: typeof StaircaseRoute
   StairsRoute: typeof StairsRoute
   VinylPlankFlooringRoute: typeof VinylPlankFlooringRoute
@@ -485,6 +498,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/stain-gallery': {
+      id: '/stain-gallery'
+      path: '/stain-gallery'
+      fullPath: '/stain-gallery'
+      preLoaderRoute: typeof StainGalleryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/staircase': {
       id: '/staircase'
       path: '/staircase'
@@ -594,6 +614,7 @@ const rootRouteChildren: RootRouteChildren = {
   RefinishingRoute: RefinishingRoute,
   SandingAndRefinishRoute: SandingAndRefinishRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  StainGalleryRoute: StainGalleryRoute,
   StaircaseRoute: StaircaseRoute,
   StairsRoute: StairsRoute,
   VinylPlankFlooringRoute: VinylPlankFlooringRoute,
