@@ -1,5 +1,4 @@
-import { useState, useMemo } from "react";
-import { supabase } from "@/integrations/supabase/client";
+import { useState, useMemo, useEffect } from "react";
 import { AXO_ORG_ID } from "@/lib/constants";
 import Header from "@/components/shared/Header";
 import Footer from "@/components/shared/Footer";
@@ -38,9 +37,15 @@ const projectSteps = [
   }
 ];
 
+// Retry once so a transient chunk failure does not lose the lead.
+const loadSupabaseClient = () =>
+  import("@/integrations/supabase/client").catch(() => import("@/integrations/supabase/client"));
+
 const Contact = () => {
   const { toast } = useToast();
   const guard = usePublicLeadGuard();
+  // Warm the client after hydration so the submit does not wait for it.
+  useEffect(() => { void loadSupabaseClient().catch(() => undefined); }, []);
   const [success, setSuccess] = useState(false);
   const [submitError, setSubmitError] = useState("");
   const [openStep, setOpenStep] = useState(0);
@@ -68,6 +73,8 @@ const Contact = () => {
     }
     setIsSubmitting(true);
     try {
+      // Loaded in the browser only: the Supabase client touches localStorage at import, which the server render cannot.
+      const { supabase } = await loadSupabaseClient();
       const leadId = await submitPublicLead(supabase, {
         name: sanitizeInput(formData.name), email: sanitizeInput(formData.email),
         phone: sanitizeInput(formData.phone), message: sanitizeInput(formData.message),
