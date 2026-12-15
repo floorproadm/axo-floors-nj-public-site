@@ -1,5 +1,4 @@
 import { useState, useMemo } from "react";
-import { supabase } from "@/integrations/supabase/client";
 import { AXO_ORG_ID } from "@/lib/constants";
 import Header from "@/components/shared/Header";
 import Footer from "@/components/shared/Footer";
@@ -68,6 +67,8 @@ const Contact = () => {
     }
     setIsSubmitting(true);
     try {
+      // Loaded on submit: the Supabase client touches localStorage at import, which the server render cannot.
+      const { supabase } = await import("@/integrations/supabase/client");
       const leadId = await submitPublicLead(supabase, {
         name: sanitizeInput(formData.name), email: sanitizeInput(formData.email),
         phone: sanitizeInput(formData.phone), message: sanitizeInput(formData.message),
