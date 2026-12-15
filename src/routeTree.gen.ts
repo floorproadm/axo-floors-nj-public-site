@@ -14,6 +14,7 @@ import { Route as SplatRouteImport } from './routes/$'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FinishesRouteImport } from './routes/finishes'
+import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as HardwoodFlooringRouteImport } from './routes/hardwood-flooring'
 import { Route as InstallationRouteImport } from './routes/installation'
 import { Route as InstallationV2RouteImport } from './routes/installation-v2'
@@ -59,6 +60,11 @@ const ContactRoute = ContactRouteImport.update({
 const FinishesRoute = FinishesRouteImport.update({
   id: '/finishes',
   path: '/finishes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GalleryRoute = GalleryRouteImport.update({
+  id: '/gallery',
+  path: '/gallery',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HardwoodFlooringRoute = HardwoodFlooringRouteImport.update({
@@ -177,6 +183,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/finishes': typeof FinishesRoute
+  '/gallery': typeof GalleryRoute
   '/hardwood-flooring': typeof HardwoodFlooringRoute
   '/installation': typeof InstallationRoute
   '/installation-v2': typeof InstallationV2Route
@@ -205,6 +212,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/finishes': typeof FinishesRoute
+  '/gallery': typeof GalleryRoute
   '/hardwood-flooring': typeof HardwoodFlooringRoute
   '/installation': typeof InstallationRoute
   '/installation-v2': typeof InstallationV2Route
@@ -234,6 +242,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/finishes': typeof FinishesRoute
+  '/gallery': typeof GalleryRoute
   '/hardwood-flooring': typeof HardwoodFlooringRoute
   '/installation': typeof InstallationRoute
   '/installation-v2': typeof InstallationV2Route
@@ -264,6 +273,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact'
     | '/finishes'
+    | '/gallery'
     | '/hardwood-flooring'
     | '/installation'
     | '/installation-v2'
@@ -292,6 +302,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact'
     | '/finishes'
+    | '/gallery'
     | '/hardwood-flooring'
     | '/installation'
     | '/installation-v2'
@@ -320,6 +331,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact'
     | '/finishes'
+    | '/gallery'
     | '/hardwood-flooring'
     | '/installation'
     | '/installation-v2'
@@ -349,6 +361,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   ContactRoute: typeof ContactRoute
   FinishesRoute: typeof FinishesRoute
+  GalleryRoute: typeof GalleryRoute
   HardwoodFlooringRoute: typeof HardwoodFlooringRoute
   InstallationRoute: typeof InstallationRoute
   InstallationV2Route: typeof InstallationV2Route
@@ -407,6 +420,13 @@ declare module '@tanstack/react-router' {
       path: '/finishes'
       fullPath: '/finishes'
       preLoaderRoute: typeof FinishesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gallery': {
+      id: '/gallery'
+      path: '/gallery'
+      fullPath: '/gallery'
+      preLoaderRoute: typeof GalleryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/hardwood-flooring': {
@@ -565,6 +585,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   ContactRoute: ContactRoute,
   FinishesRoute: FinishesRoute,
+  GalleryRoute: GalleryRoute,
   HardwoodFlooringRoute: HardwoodFlooringRoute,
   InstallationRoute: InstallationRoute,
   InstallationV2Route: InstallationV2Route,
