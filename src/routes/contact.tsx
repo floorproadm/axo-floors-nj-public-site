@@ -4,9 +4,9 @@ import Contact from "@/pages/Contact";
 import { StickyEstimateBar } from "@/components/shared/MobileStickyCTA";
 import { Toaster } from "@/components/ui/toaster";
 
-const title = "Contact AXO Floors | Free Hardwood Flooring Estimates in NJ, NY & PA";
+const title = "Contact AXO Floors | Questions & Free Flooring Estimates";
 const description =
-  "Call, text or message AXO Floors for a free hardwood flooring estimate in NJ, NY and PA. After an in-home walkthrough, you get real pricing in writing.";
+  "Call or text (732) 351-8653, request a free estimate or send AXO Floors a question. After an in-home walkthrough, you get real pricing in writing.";
 const url = "https://axofloorsnj.com/contact";
 
 // Server-rendered /contact (Phase 0 PR 4b): same marketing-page pattern as /installation.
@@ -31,7 +31,7 @@ export const Route = createFileRoute("/contact")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "ContactPage",
-          name: title,
+          name: "Contact AXO Floors",
           url,
           about: { "@id": "https://axofloorsnj.com" },
         }),
