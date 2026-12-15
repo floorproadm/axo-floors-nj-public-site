@@ -177,12 +177,13 @@ const Contact = () => {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <p className="text-sm text-white/60 sm:col-span-2 -mb-2">Email or phone <span className="text-white/60">(one is required)</span></p>
+                <p id="contact-reach-hint" className="text-sm text-white/60 sm:col-span-2 -mb-2">Email or phone (one is required)</p>
                 <div className="space-y-2">
                   <Label htmlFor="email" className="text-white">Email</Label>
                   <Input
                     id="email"
                     type="email"
+                    aria-describedby="contact-reach-hint"
                     placeholder="your@email.com"
                     className="h-12 bg-white/95 border-0"
                     value={formData.email}
@@ -194,6 +195,7 @@ const Contact = () => {
                   <Input
                     id="phone"
                     type="tel"
+                    aria-describedby="contact-reach-hint"
                     placeholder="(732) 555-0123"
                     className="h-12 bg-white/95 border-0"
                     value={formData.phone}
