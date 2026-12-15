@@ -28,7 +28,6 @@ export const LEGACY_APP_ROUTES = [
   "/realtors",
   "/partner-program",
   "/floor-diagnostic",
-  "/wow-pack",
   "/review-request",
   "/shared/:token",
   "/share/before-after/:token",

@@ -1,27 +1,9 @@
 User-agent: *
 Allow: /
 
-# Sitemap
-Sitemap: https://axofloorsnj.com/sitemap.xml
-
-# Specific pages optimized for local SEO
-Allow: /hardwood-flooring
-Allow: /sanding-and-refinish
-Allow: /staircase
-Allow: /contact  
-Allow: /gallery
-Allow: /about
-
-# Block admin areas
-Disallow: /admin
+# Account pages
 Disallow: /auth
+Disallow: /reset-password
+Disallow: /referral/auth
 
-# Allow images and assets for better indexing
-Allow: /assets/
-Allow: /*.jpg$
-Allow: /*.png$
-Allow: /*.gif$
-Allow: /*.webp$
-
-# Crawl delay for better server performance
-Crawl-delay: 1
+Sitemap: https://axofloorsnj.com/sitemap.xml
