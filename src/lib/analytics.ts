@@ -27,6 +27,10 @@ export function safeAnalyticsPage(href: string) {
     safePath = '/blog/article';
     title = 'Journal Article';
   }
+  if (!title && /^\/service-areas\/new-jersey\/[^/]+\/hardwood-floor-refinishing$/.test(path)) {
+    safePath = '/service-areas/new-jersey/city/hardwood-floor-refinishing';
+    title = 'New Jersey City Refinishing';
+  }
   if (!title && /^\/service-areas\/new-jersey\/[^/]+$/.test(path)) {
     safePath = '/service-areas/new-jersey/city';
     title = 'New Jersey City Service Area';

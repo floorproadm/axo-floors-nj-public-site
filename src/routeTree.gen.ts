@@ -31,6 +31,7 @@ import { Route as ApiPublicLeadNotifyRouteImport } from './routes/api/public/lea
 import { Route as ServiceAreasNewJerseyIndexRouteImport } from './routes/service-areas.new-jersey.index'
 import { Route as ServiceAreasNewJerseySlugRouteImport } from './routes/service-areas.new-jersey.$slug'
 import { Route as ServiceAreasNewJerseyMonmouthCountyRouteImport } from './routes/service-areas.new-jersey.monmouth-county'
+import { Route as ServiceAreasNewJerseySlugHardwoodFloorRefinishingRouteImport } from './routes/service-areas.new-jersey.$slug_.hardwood-floor-refinishing'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -145,6 +146,12 @@ const ServiceAreasNewJerseyMonmouthCountyRoute =
     path: '/service-areas/new-jersey/monmouth-county',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ServiceAreasNewJerseySlugHardwoodFloorRefinishingRoute =
+  ServiceAreasNewJerseySlugHardwoodFloorRefinishingRouteImport.update({
+    id: '/service-areas/new-jersey/$slug_/hardwood-floor-refinishing',
+    path: '/service-areas/new-jersey/$slug/hardwood-floor-refinishing',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -169,6 +176,7 @@ export interface FileRoutesByFullPath {
   '/service-areas/new-jersey/$slug': typeof ServiceAreasNewJerseySlugRoute
   '/service-areas/new-jersey/monmouth-county': typeof ServiceAreasNewJerseyMonmouthCountyRoute
   '/service-areas/new-jersey/': typeof ServiceAreasNewJerseyIndexRoute
+  '/service-areas/new-jersey/$slug/hardwood-floor-refinishing': typeof ServiceAreasNewJerseySlugHardwoodFloorRefinishingRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -193,6 +201,7 @@ export interface FileRoutesByTo {
   '/service-areas/new-jersey/$slug': typeof ServiceAreasNewJerseySlugRoute
   '/service-areas/new-jersey/monmouth-county': typeof ServiceAreasNewJerseyMonmouthCountyRoute
   '/service-areas/new-jersey': typeof ServiceAreasNewJerseyIndexRoute
+  '/service-areas/new-jersey/$slug/hardwood-floor-refinishing': typeof ServiceAreasNewJerseySlugHardwoodFloorRefinishingRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -218,6 +227,7 @@ export interface FileRoutesById {
   '/service-areas/new-jersey/$slug': typeof ServiceAreasNewJerseySlugRoute
   '/service-areas/new-jersey/monmouth-county': typeof ServiceAreasNewJerseyMonmouthCountyRoute
   '/service-areas/new-jersey/': typeof ServiceAreasNewJerseyIndexRoute
+  '/service-areas/new-jersey/$slug_/hardwood-floor-refinishing': typeof ServiceAreasNewJerseySlugHardwoodFloorRefinishingRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -244,6 +254,7 @@ export interface FileRouteTypes {
     | '/service-areas/new-jersey/$slug'
     | '/service-areas/new-jersey/monmouth-county'
     | '/service-areas/new-jersey/'
+    | '/service-areas/new-jersey/$slug/hardwood-floor-refinishing'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -268,6 +279,7 @@ export interface FileRouteTypes {
     | '/service-areas/new-jersey/$slug'
     | '/service-areas/new-jersey/monmouth-county'
     | '/service-areas/new-jersey'
+    | '/service-areas/new-jersey/$slug/hardwood-floor-refinishing'
   id:
     | '__root__'
     | '/'
@@ -292,6 +304,7 @@ export interface FileRouteTypes {
     | '/service-areas/new-jersey/$slug'
     | '/service-areas/new-jersey/monmouth-county'
     | '/service-areas/new-jersey/'
+    | '/service-areas/new-jersey/$slug_/hardwood-floor-refinishing'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -317,6 +330,7 @@ export interface RootRouteChildren {
   ServiceAreasNewJerseySlugRoute: typeof ServiceAreasNewJerseySlugRoute
   ServiceAreasNewJerseyMonmouthCountyRoute: typeof ServiceAreasNewJerseyMonmouthCountyRoute
   ServiceAreasNewJerseyIndexRoute: typeof ServiceAreasNewJerseyIndexRoute
+  ServiceAreasNewJerseySlugHardwoodFloorRefinishingRoute: typeof ServiceAreasNewJerseySlugHardwoodFloorRefinishingRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -475,6 +489,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServiceAreasNewJerseyMonmouthCountyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/service-areas/new-jersey/$slug_/hardwood-floor-refinishing': {
+      id: '/service-areas/new-jersey/$slug_/hardwood-floor-refinishing'
+      path: '/service-areas/new-jersey/$slug/hardwood-floor-refinishing'
+      fullPath: '/service-areas/new-jersey/$slug/hardwood-floor-refinishing'
+      preLoaderRoute: typeof ServiceAreasNewJerseySlugHardwoodFloorRefinishingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -502,6 +523,8 @@ const rootRouteChildren: RootRouteChildren = {
   ServiceAreasNewJerseyMonmouthCountyRoute:
     ServiceAreasNewJerseyMonmouthCountyRoute,
   ServiceAreasNewJerseyIndexRoute: ServiceAreasNewJerseyIndexRoute,
+  ServiceAreasNewJerseySlugHardwoodFloorRefinishingRoute:
+    ServiceAreasNewJerseySlugHardwoodFloorRefinishingRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

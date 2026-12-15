@@ -10,12 +10,12 @@ import {
   monmouthTownLinks,
 } from "@/data/countyHubs";
 import { MONMOUTH_FAQS } from "@/pages/MonmouthCountyHub";
+import { REFINISH_FAQS } from "@/components/refinishing/sections";
 
 const read = (p: string) => readFileSync(new URL(p, import.meta.url), "utf8");
 const routeSource = read("../routes/service-areas.new-jersey.monmouth-county.tsx");
 const pageSource = read("../pages/MonmouthCountyHub.tsx");
 const sitemapSource = read("../routes/sitemap[.]xml.ts");
-const refinishingSource = read("../pages/Refinishing.tsx");
 
 const publishedPaths = new Set(getPublishedLocations().map((l) => `/service-areas/new-jersey/${l.slug}`));
 
@@ -54,7 +54,8 @@ describe("Monmouth County hub", () => {
   it("reuses the approved /refinishing FAQ answers word for word", () => {
     const answers = MONMOUTH_FAQS.filter(([q]) => /^(How much|How long|Can I stay|Can I change)/.test(q)).map(([, a]) => a);
     expect(answers).toHaveLength(4);
-    for (const a of answers) expect(refinishingSource).toContain(a);
+    const approved = REFINISH_FAQS.map(([, a]) => a);
+    for (const a of answers) expect(approved).toContain(a);
   });
 
   it("links every published Monmouth County city page", () => {
