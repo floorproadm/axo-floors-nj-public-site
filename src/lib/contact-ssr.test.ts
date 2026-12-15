@@ -20,7 +20,7 @@ describe("/contact server render (Phase 0 PR 4b)", () => {
     expect(html).toContain("Walkthrough and Proposal");
   });
 
-  it("loads the Supabase client only when the form is submitted (it touches localStorage at import)", () => {
+  it("loads the Supabase client only in the browser (it touches localStorage at import)", () => {
     expect(contactSource).not.toMatch(/^import .*integrations\/supabase\/client/m);
     expect(contactSource).toMatch(/import\("@\/integrations\/supabase\/client"\)/);
     expect(contactSource).toMatch(/useEffect\(\(\) => \{ void loadSupabaseClient\(\)/);
