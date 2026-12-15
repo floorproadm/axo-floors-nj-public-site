@@ -31,7 +31,7 @@ export const Route = createFileRoute("/stain-gallery")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "CollectionPage",
-          name: "Stain Gallery",
+          name: "AXO Floors Stain Gallery",
           url,
           about: { "@id": "https://axofloorsnj.com" },
         }),

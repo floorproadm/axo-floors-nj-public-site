@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
 import { createElement } from "react";
 import { renderToString } from "react-dom/server";
 import { MemoryRouter } from "react-router-dom";
@@ -18,6 +19,13 @@ describe("/stain-gallery server render (Phase 0 PR 4d)", () => {
     expect(html).toContain("WHITE OAK");
     expect(html).toContain("RED OAK");
     expect((html.match(/<img /g) ?? []).length).toBeGreaterThan(20);
+  });
+
+  it("route mounts the Toaster (the page uses useToast) and the mobile estimate bar", () => {
+    const routeSource = readFileSync(new URL("../routes/stain-gallery.tsx", import.meta.url), "utf8");
+    expect(routeSource).toMatch(/<Router location="\/stain-gallery" navigator=\{navigator\}>/);
+    expect(routeSource).toContain("<Toaster />");
+    expect(routeSource).toMatch(/<StickyEstimateBar pathname="\/stain-gallery" fullPageNavigation \/>/);
   });
 
   it("head() owns one title, description, canonical and JSON-LD", () => {
