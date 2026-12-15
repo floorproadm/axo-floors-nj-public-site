@@ -7,7 +7,7 @@ import Portfolio from "@/components/shared/Portfolio";
 import ReviewsSection from "@/components/shared/ReviewsSection";
 import GoogleBusinessIntegration from "@/components/shared/GoogleBusinessIntegration";
 import SEOHead from "@/components/shared/SEOHead";
-import { HOME_DESCRIPTION, HOME_TITLE, HOME_URL } from "@/lib/home-seo";
+import { HOME_DESCRIPTION, HOME_KEYWORDS, HOME_TITLE, HOME_URL } from "@/lib/home-seo";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Link } from "react-router-dom";
@@ -168,7 +168,7 @@ const Index = () => {
     href: "https://maps.app.goo.gl/WoU2CTPnX6BZ6BTB8"
   }];
   return <div className="min-h-screen">
-      <SEOHead title={HOME_TITLE} description={HOME_DESCRIPTION} canonical={HOME_URL} />
+      <SEOHead title={HOME_TITLE} description={HOME_DESCRIPTION} keywords={HOME_KEYWORDS} canonical={HOME_URL} />
       <Header />
       
       {/* Hero Section */}
