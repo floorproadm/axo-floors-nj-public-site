@@ -3,6 +3,7 @@ import { getLocationBySlug } from "@/data/njLocations";
 import { PUBLIC_SITE_URL } from "@/lib/constants";
 import CityPageSSR from "@/components/locations/ssr/CityPageSSR";
 import NotFoundShell from "@/components/locations/ssr/NotFoundShell";
+import { StickyEstimateBar } from "@/components/shared/MobileStickyCTA";
 
 
 /**
@@ -110,6 +111,11 @@ export const Route = createFileRoute("/service-areas/new-jersey/$slug")({
 
 function CityComponent() {
   const { loc } = Route.useLoaderData();
-  return <CityPageSSR location={loc} />;
+  return (
+    <>
+      <CityPageSSR location={loc} />
+      <StickyEstimateBar pathname={`/service-areas/new-jersey/${loc.slug}`} fullPageNavigation />
+    </>
+  );
 }
 
