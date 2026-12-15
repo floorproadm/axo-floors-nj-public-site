@@ -1,9 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ClientOnly } from "@tanstack/react-router";
 import App from "../App";
+import { isLegacyAppPath } from "@/lib/legacy-app-routes";
+import { notFoundResponse } from "@/lib/not-found-response";
 
 export const Route = createFileRoute("/$")({
   ssr: false,
+  // Real 404 for URLs the legacy App does not know; known paths continue to the client-rendered App.
+  server: {
+    handlers: {
+      GET: ({ request, next }) => (isLegacyAppPath(new URL(request.url).pathname) ? next() : notFoundResponse()),
+    },
+  },
   head: ({ params }) => {
     const isEstimate = params._splat === "get-started";
     const title = isEstimate ? "Get Started — Tell Us About Your Floors | AXO Floors NJ" : "AXO Floors NJ — Flooring Services & Projects";
