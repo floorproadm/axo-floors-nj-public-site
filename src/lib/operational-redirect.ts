@@ -40,7 +40,8 @@ export function assertOperationalOrigin(origin: string): string {
   if (url.protocol !== "https:" || url.origin !== origin) {
     throw new Error("OPERATIONAL_ORIGIN must be a bare https origin");
   }
-  if ((MARKETING_HOSTS as readonly string[]).includes(url.hostname.toLowerCase())) {
+  const host = url.hostname.toLowerCase().replace(/\.+$/, "");
+  if ((MARKETING_HOSTS as readonly string[]).includes(host)) {
     throw new Error("OPERATIONAL_ORIGIN must not be a marketing host (redirect loop)");
   }
   return origin;

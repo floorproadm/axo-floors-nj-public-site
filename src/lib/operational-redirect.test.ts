@@ -48,6 +48,8 @@ describe("operational token redirects (TB-040 W1, DEC-059)", () => {
   it("R9 the destination can never be a marketing host (no loop)", () => {
     expect(new URL(OPERATIONAL_ORIGIN).hostname).not.toBe("axofloorsnj.com");
     for (const h of MARKETING_HOSTS) expect(() => assertOperationalOrigin(`https://${h}`)).toThrow(/marketing/);
+    expect(() => assertOperationalOrigin("https://axofloorsnj.com.")).toThrow();
+    expect(() => assertOperationalOrigin("https://WWW.axofloorsnj.com")).toThrow();
     expect(() => assertOperationalOrigin("http://floorpro.app")).toThrow();
     expect(() => assertOperationalOrigin("https://floorpro.app/x")).toThrow();
     expect(assertOperationalOrigin("https://portal.axofloorsnj.com")).toBe("https://portal.axofloorsnj.com");
