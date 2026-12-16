@@ -18,6 +18,7 @@ import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as HardwoodFlooringRouteImport } from './routes/hardwood-flooring'
 import { Route as InstallationRouteImport } from './routes/installation'
 import { Route as InstallationV2RouteImport } from './routes/installation-v2'
+import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as RefinishRouteImport } from './routes/refinish'
 import { Route as RefinishingRouteImport } from './routes/refinishing'
@@ -81,6 +82,11 @@ const InstallationRoute = InstallationRouteImport.update({
 const InstallationV2Route = InstallationV2RouteImport.update({
   id: '/installation-v2',
   path: '/installation-v2',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
+  id: '/llms.txt',
+  path: '/llms.txt',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
@@ -193,6 +199,7 @@ export interface FileRoutesByFullPath {
   '/hardwood-flooring': typeof HardwoodFlooringRoute
   '/installation': typeof InstallationRoute
   '/installation-v2': typeof InstallationV2Route
+  '/llms.txt': typeof LlmsDottxtRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/refinish': typeof RefinishRoute
   '/refinishing': typeof RefinishingRoute
@@ -223,6 +230,7 @@ export interface FileRoutesByTo {
   '/hardwood-flooring': typeof HardwoodFlooringRoute
   '/installation': typeof InstallationRoute
   '/installation-v2': typeof InstallationV2Route
+  '/llms.txt': typeof LlmsDottxtRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/refinish': typeof RefinishRoute
   '/refinishing': typeof RefinishingRoute
@@ -254,6 +262,7 @@ export interface FileRoutesById {
   '/hardwood-flooring': typeof HardwoodFlooringRoute
   '/installation': typeof InstallationRoute
   '/installation-v2': typeof InstallationV2Route
+  '/llms.txt': typeof LlmsDottxtRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/refinish': typeof RefinishRoute
   '/refinishing': typeof RefinishingRoute
@@ -286,6 +295,7 @@ export interface FileRouteTypes {
     | '/hardwood-flooring'
     | '/installation'
     | '/installation-v2'
+    | '/llms.txt'
     | '/privacy-policy'
     | '/refinish'
     | '/refinishing'
@@ -316,6 +326,7 @@ export interface FileRouteTypes {
     | '/hardwood-flooring'
     | '/installation'
     | '/installation-v2'
+    | '/llms.txt'
     | '/privacy-policy'
     | '/refinish'
     | '/refinishing'
@@ -346,6 +357,7 @@ export interface FileRouteTypes {
     | '/hardwood-flooring'
     | '/installation'
     | '/installation-v2'
+    | '/llms.txt'
     | '/privacy-policy'
     | '/refinish'
     | '/refinishing'
@@ -377,6 +389,7 @@ export interface RootRouteChildren {
   HardwoodFlooringRoute: typeof HardwoodFlooringRoute
   InstallationRoute: typeof InstallationRoute
   InstallationV2Route: typeof InstallationV2Route
+  LlmsDottxtRoute: typeof LlmsDottxtRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   RefinishRoute: typeof RefinishRoute
   RefinishingRoute: typeof RefinishingRoute
@@ -461,6 +474,13 @@ declare module '@tanstack/react-router' {
       path: '/installation-v2'
       fullPath: '/installation-v2'
       preLoaderRoute: typeof InstallationV2RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/llms.txt': {
+      id: '/llms.txt'
+      path: '/llms.txt'
+      fullPath: '/llms.txt'
+      preLoaderRoute: typeof LlmsDottxtRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy-policy': {
@@ -609,6 +629,7 @@ const rootRouteChildren: RootRouteChildren = {
   HardwoodFlooringRoute: HardwoodFlooringRoute,
   InstallationRoute: InstallationRoute,
   InstallationV2Route: InstallationV2Route,
+  LlmsDottxtRoute: LlmsDottxtRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
   RefinishRoute: RefinishRoute,
   RefinishingRoute: RefinishingRoute,
